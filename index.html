@@ -1,0 +1,2617 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="文史筆記" />
+<meta name="description" content="文史筆記公開版：人物與著作筆記、雙向關係連結的唯讀瀏覽頁，每晚由主筆記本同步更新。" />
+<link rel="icon" href="data:," />
+<title>文史筆記（公開版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+--paper: #f6f1e7;
+--paper-2: #efe8d8;
+--card: #fdfaf3;
+--ink: #26221b;
+--ink-soft: #57503f;
+--ink-faint: #8a8171;
+--line: #ddd2bd;
+--cinnabar: #a63d2a;
+--cinnabar-soft: #f3e3dc;
+--indigo: #3d5a73;
+--indigo-soft: #e2e9ee;
+--gold: #96762f;
+--gold-soft: #f0e8d2;
+--shadow: 0 1px 2px rgba(60, 48, 25,.06), 0 8px 24px rgba(60, 48, 25,.06);
+--bottom-padding: 0px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--paper: #171512;
+--paper-2: #1e1b17;
+--card: #221f1a;
+--ink: #ece5d3;
+--ink-soft: #c4bba6;
+--ink-faint: #948b78;
+--line: #3a352c;
+--cinnabar: #e08a76;
+--cinnabar-soft: #3d2721;
+--indigo: #9dbdd6;
+--indigo-soft: #26333d;
+--gold: #d3af63;
+--gold-soft: #33291a;
+--shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+}
+}
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%;}
+body {
+margin: 0;
+background: var(--paper);
+color: var(--ink);
+font-family: "Noto Serif TC", "Songti TC", serif;
+line-height: 1.75;
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem;}
+a { color: var(--indigo);}
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 18px 56px;}
+
+/* ---------- header ---------- */
+header.site {
+border-bottom: 1px solid var(--line);
+background: linear-gradient(var(--paper-2), var(--paper));
+}
+.site-inner { max-width: 880px; margin: 0 auto; padding: 26px 18px 18px;}
+.site-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;}
+.site-title h1 { margin: 0; font-size: 1.7rem; font-weight: 900; letter-spacing:.14em;}
+.seal {
+font-size:.72rem; font-weight: 700; letter-spacing:.18em;
+color: #fff; background: var(--cinnabar); border-radius: 4px;
+padding: 3px 8px 4px; transform: translateY(-2px);
+}
+@media (prefers-color-scheme: dark) {.seal { color: #1d130e;}}
+.site-sub { margin: 6px 0 0; color: var(--ink-soft); font-size:.92rem; font-family: "Noto Sans TC", sans-serif;}
+.site-meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: "Noto Sans TC", sans-serif; font-size:.82rem; color: var(--ink-faint);}
+.site-meta b { color: var(--ink-soft); font-weight: 700;}
+
+nav.tabs { max-width: 880px; margin: 0 auto; padding: 0 18px; display: flex; gap: 4px;}
+nav.tabs button {
+appearance: none; border: 0; background: transparent; cursor: pointer;
+font-family: "Noto Sans TC", sans-serif; font-size:.95rem; font-weight: 500;
+color: var(--ink-soft); padding: 10px 14px; border-bottom: 2px solid transparent;
+min-height: 2.75rem;
+}
+nav.tabs button[aria-current="page"] { color: var(--cinnabar); border-bottom-color: var(--cinnabar); font-weight: 700;}
+.tabs-bar { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 20;}
+
+/* ---------- list view ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; align-items: center;}
+.searchbox { flex: 1 1 240px; position: relative;}
+.searchbox input {
+width: 100%; padding: 10px 14px 10px 40px; border: 1px solid var(--line); border-radius: 10px;
+background: var(--card); color: var(--ink); font-family: "Noto Sans TC", sans-serif; font-size: 1rem;
+}
+.searchbox svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); pointer-events: none;}
+.filters { display: flex; gap: 6px;}
+.filters button {
+appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--card);
+color: var(--ink-soft); border-radius: 999px; padding: 6px 16px;
+font-family: "Noto Sans TC", sans-serif; font-size:.9rem; min-height: 2.25rem;
+}
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700;}
+.count-line { color: var(--ink-faint); font-family: "Noto Sans TC", sans-serif; font-size:.85rem; margin: 10px 2px 14px;}
+
+.note-list { display: grid; gap: 14px;}
+.note-card {
+display: block; text-decoration: none; color: inherit;
+background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+padding: 18px 20px; box-shadow: var(--shadow);
+}
+.note-card:hover { border-color: var(--cinnabar);}
+.note-card.row1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;}
+.note-card h2 { margin: 0; font-size: 1.45rem; font-weight: 900; letter-spacing:.06em;}
+.tag {
+font-family: "Noto Sans TC", sans-serif; font-size:.72rem; font-weight: 700; letter-spacing:.08em;
+border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.tag.person { background: var(--cinnabar-soft); color: var(--cinnabar);}
+.tag.work { background: var(--indigo-soft); color: var(--indigo);}
+.note-card.years { color: var(--ink-faint); font-size:.95rem;}
+.note-card.aliases { color: var(--ink-faint); font-size:.85rem; margin-top: 2px;}
+.note-card p.summary { margin: 8px 0 0; color: var(--ink-soft); font-size:.97rem;}
+.note-card.relcount { margin-top: 10px; font-family: "Noto Sans TC", sans-serif; font-size:.8rem; color: var(--gold); font-weight: 700;}
+.empty {
+border: 1px dashed var(--line); border-radius: 14px; padding: 34px 20px; text-align: center;
+color: var(--ink-faint); font-family: "Noto Sans TC", sans-serif; font-size:.95rem; background: var(--card);
+}
+
+/* ---------- entry view ---------- */
+.backlink { display: inline-flex; align-items: center; gap: 6px; margin: 20px 0 4px; font-family: "Noto Sans TC", sans-serif; font-size:.92rem; text-decoration: none; min-height: 2.25rem;}
+.entry-head { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 6px;}
+.entry-head.row1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;}
+.entry-head h2 { margin: 4px 0 0; font-size: 2.1rem; font-weight: 900; letter-spacing:.08em;}
+.entry-head.years { font-size: 1.05rem; color: var(--ink-soft);}
+.entry-head.era { font-family: "Noto Sans TC", sans-serif; font-size:.85rem; color: var(--ink-faint);}
+.entry-head.aliases { margin-top: 6px; color: var(--ink-soft); font-size:.92rem;}
+.entry-head.lead { margin: 12px 0 0; font-size: 1.02rem; color: var(--ink-soft);}
+.md-body h3 {
+font-size: 1.18rem; font-weight: 900; letter-spacing:.1em; margin: 30px 0 8px;
+padding-left: 10px; border-left: 4px solid var(--cinnabar);
+}
+.md-body p { margin: 10px 0; text-align: justify;}
+.md-body ul { margin: 10px 0; padding-left: 1.4em;}
+.md-body blockquote { margin: 14px 0; padding: 10px 18px; border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 10px 10px 0; text-align: justify;}
+.md-body li { margin: 6px 0; text-align: justify;}
+a.wiki { color: var(--indigo); text-decoration: none; border-bottom: 1px solid var(--indigo); font-weight: 600; padding: 1px 0;}
+a.wiki:hover { background: var(--indigo-soft);}
+.unfiled { color: var(--ink-faint); border-bottom: 1px dashed var(--ink-faint);}
+
+.relbox { margin-top: 34px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 6px 20px 14px; box-shadow: var(--shadow);}
+.relbox h3 { font-size: 1.05rem; font-weight: 900; letter-spacing:.08em; margin: 16px 0 4px;}
+.rel-item { padding: 9px 0; border-top: 1px solid var(--line);}
+.rel-item:first-of-type { border-top: 0;}
+.rel-item.rel-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-family: "Noto Sans TC", sans-serif;}
+.rel-kind { font-size:.72rem; font-weight: 700; background: var(--gold-soft); color: var(--gold); border-radius: 999px; padding: 1px 9px; letter-spacing:.05em;}
+.rel-name { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1rem;}
+a.rel-name { color: var(--indigo); text-decoration: none;}
+.rel-item p { margin: 3px 0 0; color: var(--ink-soft); font-size:.92rem;}
+.rel-none { color: var(--ink-faint); font-family: "Noto Sans TC", sans-serif; font-size:.9rem; padding: 6px 0 10px;}
+
+.sources { margin-top: 30px;}
+.sources h3 { font-size: 1.05rem; font-weight: 900; letter-spacing:.08em; margin: 0 0 8px;}
+.sources ul { margin: 0; padding-left: 1.3em;}
+.sources li { margin: 5px 0; font-size:.92rem; overflow-wrap: anywhere;}
+.entry-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px;}
+.btn {
+appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+border-radius: 10px; padding: 8px 18px; font-family: "Noto Sans TC", sans-serif; font-size:.92rem; font-weight: 500;
+display: inline-flex; align-items: center; gap: 7px; text-decoration: none; min-height: 2.5rem;
+}
+.btn:hover { border-color: var(--cinnabar); color: var(--cinnabar);}
+
+/* ---------- relations view ---------- */
+.view-head { margin: 24px 0 4px;}
+.view-head h2 { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing:.08em;}
+.view-head p { margin: 4px 0 0; color: var(--ink-soft); font-family: "Noto Sans TC", sans-serif; font-size:.92rem;}
+.rel-table { display: grid; gap: 10px; margin-top: 16px;}
+.rel-row {
+background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; box-shadow: var(--shadow);
+}
+.rel-row.rel-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-family: "Noto Sans TC", sans-serif;}
+.rel-row p { margin: 4px 0 0; color: var(--ink-soft); font-size:.92rem;}
+.arrow { color: var(--ink-faint);}
+
+/* ---------- graph view ---------- */
+.graph-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-top: 16px; font-family: "Noto Sans TC", sans-serif;}
+.graph-controls .ctl { display: flex; flex-direction: column; gap: 4px;}
+.graph-controls label { font-size:.78rem; font-weight: 700; color: var(--ink-faint); letter-spacing:.06em;}
+.graph-controls select {
+appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+border-radius: 9px; padding: 7px 30px 7px 11px; font-family: inherit; font-size:.92rem; min-height: 2.5rem; cursor: pointer;
+background-image: linear-gradient(45deg, transparent 50%, var(--ink-faint) 50%), linear-gradient(135deg, var(--ink-faint) 50%, transparent 50%);
+background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.graph-controls select:disabled { opacity:.45; cursor: default;}
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--card);}
+.seg button {
+appearance: none; border: 0; background: transparent; cursor: pointer; color: var(--ink-soft);
+font-family: inherit; font-size:.92rem; padding: 7px 14px; min-height: 2.5rem;
+}
+.seg button + button { border-left: 1px solid var(--line);}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 700;}
+.seg button:disabled { opacity:.45; cursor: default;}
+.graph-controls.filters-row { margin-top: 10px;}
+.center-picker { margin-top: 12px; font-family: "Noto Sans TC", sans-serif;}
+.center-picker .picker-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;}
+.center-picker .picker-label label { font-size:.78rem; font-weight: 700; color: var(--ink-faint); letter-spacing:.06em;}
+.center-picker .picker-hint { font-size:.78rem; color: var(--ink-faint);}
+.picker-field { position: relative; margin-top: 4px;}
+.picker-field input {
+width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+border-radius: 9px; padding: 8px 64px 8px 12px; font-family: inherit; font-size:.95rem; min-height: 2.5rem;
+}
+.picker-field input:focus { outline: 2px solid var(--cinnabar); outline-offset: 1px; border-color: var(--cinnabar);}
+.picker-field input:disabled { opacity:.45; cursor: default;}
+.picker-clear {
+position: absolute; top: 50%; right: 30px; transform: translateY(-50%);
+appearance: none; border: 0; background: transparent; cursor: pointer;
+color: var(--ink-faint); font-size:.95rem; line-height: 1; padding: 6px 8px; min-height: 2.25rem;
+}
+.picker-chevron { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); color: var(--ink-faint); pointer-events: none; font-size:.85rem;}
+.picker-panel {
+position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30;
+max-height: min(58vh, 420px); overflow-y: auto;
+background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+}
+.picker-head { margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size:.8rem; color: var(--ink-faint);}
+.picker-empty { margin: 0; padding: 16px 14px; font-size:.92rem; color: var(--ink-faint);}
+.picker-group-head { margin: 0; padding: 6px 14px; background: var(--paper-2); font-size:.78rem; font-weight: 700; color: var(--ink-soft); letter-spacing:.05em;}
+.picker-option {
+display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left;
+appearance: none; border: 0; background: transparent; cursor: pointer; color: var(--ink);
+font-family: inherit; font-size:.95rem; padding: 8px 14px; min-height: 2.5rem;
+}
+.picker-option.active { background: var(--paper-2);}
+.picker-option .po-name { font-family: "Noto Serif TC", serif; font-weight: 700; white-space: nowrap;}
+.picker-option .po-aliases { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size:.8rem; color: var(--ink-faint);}
+.picker-option .po-degree { margin-left: auto; flex: 0 0 auto; font-size:.8rem; color: var(--ink-faint);}
+.graph-box { position: relative; margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden;}
+.graph-box canvas { display: block; width: 100%; height: min(68vh, 640px); min-height: 420px; touch-action: none; cursor: grab;}
+.graph-box canvas:active { cursor: grabbing;}
+.graph-box canvas:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: -2px;}
+.graph-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px;}
+.graph-zoom button {
+appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+border-radius: 9px; width: 2.5rem; height: 2.5rem; font-size: 1.05rem; line-height: 1; box-shadow: var(--shadow);
+font-family: "Noto Sans TC", sans-serif;
+}
+.graph-zoom button.wide { width: auto; padding: 0 12px; font-size:.88rem;}
+.graph-status { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 170px);
+background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 5px 11px;
+font-family: "Noto Sans TC", sans-serif; font-size:.8rem; color: var(--ink-soft); box-shadow: var(--shadow);}
+.graph-info { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px;
+border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 16px; box-shadow: var(--shadow);}
+.graph-info .gi-name { font-size: 1.15rem; font-weight: 900; letter-spacing:.05em;}
+.graph-info .gi-meta { font-family: "Noto Sans TC", sans-serif; font-size:.86rem; color: var(--ink-soft);}
+.graph-info .gi-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap;}
+.graph-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-family: "Noto Sans TC", sans-serif; font-size:.82rem; color: var(--ink-soft);}
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px;}
+.dot.ring { background: transparent; border: 2px solid var(--cinnabar); width: 8px; height: 8px;}
+.graph-note { font-family: "Noto Sans TC", sans-serif; font-size:.85rem; color: var(--ink-faint); margin-top: 8px;}
+@media (max-width: 560px) {
+.graph-box canvas { height: 58vh; min-height: 380px;}
+.graph-controls .ctl { flex: 1 1 42%;}
+.graph-controls select { width: 100%;}
+.graph-info .gi-actions { margin-left: 0;}
+.graph-status { max-width: calc(100% - 20px); bottom: 62px;}
+}
+
+footer.site { max-width: 880px; margin: 0 auto; padding: 0 18px 10px; color: var(--ink-faint); font-family: "Noto Sans TC", sans-serif; font-size:.8rem;}
+.hidden { display: none!important;}
+@media (max-width: 560px) {
+.site-title h1 { font-size: 1.45rem;}
+.entry-head h2 { font-size: 1.8rem;}
+.note-card { padding: 16px;}
+.relbox { padding: 4px 16px 12px;}
+}
+</style>
+</head>
+<body>
+<header class="site">
+<div class="site-inner">
+<div class="site-title">
+<h1>文史筆記</h1>
+<span class="seal">公開版</span>
+</div>
+<p class="site-sub">人物與著作的筆記本——生平、逸事、著作與彼此的關係，互相參照。</p>
+<div class="site-meta">
+<span>最後更新：<b id="updatedAt">2026-12-14</b></span>
+<span>收錄：<b id="metaCounts">—</b></span>
+<span>本頁為唯讀版，內容每晚由主筆記本同步</span>
+</div>
+</div>
+</header>
+<div class="tabs-bar">
+<nav class="tabs" aria-label="主要檢視">
+<button type="button" data-view="list">筆記列表</button>
+<button type="button" data-view="relations">關係清單</button>
+<button type="button" data-view="graph">關係圖</button>
+</nav>
+</div>
+
+<main class="wrap">
+<!-- list view -->
+<section id="view-list">
+<div class="toolbar">
+<div class="searchbox">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+<input id="searchInput" type="search" placeholder="搜尋人名、著作、別名或關鍵字…" aria-label="搜尋筆記" />
+</div>
+<div class="filters" role="group" aria-label="依類型篩選">
+<button type="button" data-filter="all" aria-pressed="true">全部</button>
+<button type="button" data-filter="人物" aria-pressed="false">人物</button>
+<button type="button" data-filter="著作" aria-pressed="false">著作</button>
+</div>
+</div>
+<p class="count-line" id="listCount"></p>
+<div class="note-list" id="noteList"></div>
+<div class="empty hidden" id="listEmpty">沒有符合的筆記。換個關鍵字，或清除篩選試試。</div>
+</section>
+
+<!-- entry view -->
+<section id="view-entry" class="hidden">
+<a class="backlink" href="#/">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+回筆記列表
+</a>
+<div id="entryContent"></div>
+</section>
+
+<!-- relations view -->
+<section id="view-relations" class="hidden">
+<div class="view-head">
+<h2>關係清單</h2>
+<p id="relSummary"></p>
+</div>
+<div class="toolbar">
+<div class="searchbox">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+<input id="relSearchInput" type="search" placeholder="在關係中搜尋名稱或關係…" aria-label="搜尋關係" />
+</div>
+</div>
+<div class="rel-table" id="relTable"></div>
+<div class="empty hidden" id="relEmpty">沒有符合的關係。</div>
+</section>
+
+<!-- graph view -->
+<section id="view-graph" class="hidden">
+<div class="view-head">
+<h2>關係圖</h2>
+<p>預設以一位人物或著作的鄰居圖呈現，只看他直接相關（或兩層內）的對象；也可切換全圖。拖曳平移、滾輪或雙指縮放，點節點查看並可改以他為中心。</p>
+</div>
+<div class="graph-controls">
+<div class="ctl">
+<label id="graphModeLabel">檢視方式</label>
+<div class="seg" role="group" aria-labelledby="graphModeLabel">
+<button type="button" id="graphModeNeighbor" aria-pressed="true">鄰居圖</button>
+<button type="button" id="graphModeFull" aria-pressed="false">全圖</button>
+</div>
+</div>
+<div class="ctl">
+<label id="graphDepthLabel">範圍</label>
+<div class="seg" role="group" aria-labelledby="graphDepthLabel">
+<button type="button" id="graphDepth1" aria-pressed="true">一層</button>
+<button type="button" id="graphDepth2" aria-pressed="false">兩層</button>
+</div>
+</div>
+</div>
+<div class="center-picker" id="centerPicker">
+<div class="picker-label">
+<label for="graphFocusSearch">中心節點</label>
+<span class="picker-hint">打字搜尋；未輸入時顯示連結數最高的前 15 個樞紐</span>
+</div>
+<div class="picker-field">
+<input id="graphFocusSearch" type="text" role="combobox" aria-label="搜尋中心節點" aria-expanded="false" aria-controls="graphFocusOptions" autocomplete="off" readonly placeholder="搜尋人物、著作或未建檔名稱……" />
+<button type="button" class="picker-clear hidden" id="graphFocusClear" aria-label="清除中心搜尋">✕</button>
+<span class="picker-chevron" aria-hidden="true">▾</span>
+<div class="picker-panel hidden" id="graphFocusPanel"></div>
+</div>
+</div>
+<div class="graph-controls filters-row">
+<div class="ctl">
+<label for="graphType">類型</label>
+<select id="graphType">
+<option value="all">人物與著作</option>
+<option value="人物">只看人物</option>
+<option value="著作">只看著作</option>
+</select>
+</div>
+<div class="ctl">
+<label for="graphKind">關係種類</label>
+<select id="graphKind">
+<option value="all">全部關係</option>
+<option value="work">著作與編著</option>
+<option value="teacher">師生・同門</option>
+<option value="family">親屬</option>
+<option value="social">交遊・同僚</option>
+<option value="politics">君臣・政壇</option>
+<option value="other">其他</option>
+</select>
+</div>
+</div>
+<div class="graph-box" id="graphBox">
+<canvas id="graphCanvas" tabindex="0" role="img" aria-label="文史筆記關係圖，可拖曳平移、縮放，點選節點查看詳情"></canvas>
+<div class="graph-status" id="graphStatus"></div>
+<div class="graph-zoom">
+<button type="button" id="graphZoomOut" aria-label="縮小關係圖">−</button>
+<button type="button" id="graphZoomIn" aria-label="放大關係圖">＋</button>
+<button type="button" class="wide" id="graphFit">重置視角</button>
+</div>
+</div>
+<div class="graph-info" id="graphInfo" aria-live="polite"></div>
+<div class="graph-legend">
+<span><span class="dot" style="background:var(--cinnabar)"></span>已建檔筆記</span>
+<span><span class="dot" style="background:var(--indigo)"></span>著作（筆記中提及）</span>
+<span><span class="dot" style="background:var(--gold)"></span>人物（筆記中提及）</span>
+<span><span class="dot ring"></span>目前中心</span>
+</div>
+<p class="graph-note">標籤依重要性分級：已建檔優先，其次連結數（關係總數）多者先顯示，同分時人物優先於著作。縮小時只顯示較重要的一批，放大逐步顯示全部；滑鼠停留或點選的節點一定顯示名稱。雙擊已建檔節點可直接開啟筆記。</p>
+</section>
+</main>
+
+<footer class="site">
+<p>文史筆記（公開版）・唯讀靜態頁，內容以主筆記本為準，每晚同步一次。</p>
+</footer>
+
+<script>
+"use strict";
+var UPDATED = "2026-12-14";
+
+var NOTES = [
+{
+id: "su-shi",
+type: "人物",
+name: "蘇軾",
+era: "北宋",
+years: "1037–1101",
+aliases: "字子瞻、一字和仲、號東坡居士、號鐵冠道人、諡號文忠",
+summary: "蘇軾是北宋文學家、政治家與藝術家，字子瞻，號東坡居士，與父蘇洵、弟蘇轍並稱三蘇。他的詩、詞、散文、賦與書畫皆有高度成就，但仕途屢受新舊黨爭牽連，多次被貶謫。",
+body: [
+"## 生平",
+"",
+"蘇軾生於宋仁宗景祐三年十二月十九日（1037年1月8日），眉州眉山（今四川省眉山市）人。父親是[[蘇洵]]，母親程氏，弟弟[[蘇轍]]小他兩歲；父子三人合稱「三蘇」，同列唐宋八大家。幼年父親在外遊歷，母親負責教他讀書，曾令他以[[范滂]]為榜樣；慶曆二年（1042年）入小學，拜道士[[張易簡]]為師。",
+"",
+"嘉祐二年（1057年），蘇軾與[[蘇轍]]同赴京應試，兩人皆中進士。禮部論試中，他的[[刑賞忠厚之至論]]先得[[梅堯臣]]青睞，再被推薦給主試官[[歐陽修]]；[[歐陽修]]原本想擢為第一，又怕是門生[[曾鞏]]之作而避嫌列為第二，拆封後才知作者是蘇軾。他後來累官至端明殿學士兼翰林學士、禮部郎中、戶部侍郎、兵部尚書。",
+"",
+"任職杭州期間，他負責修建西湖上的步行堤道，後世稱為「蘇堤」。在[[王安石]]變法期間，蘇軾並非全盤反對改革，但反對操之過急的政策及[[呂惠卿]]等人，因而與新黨衝突。元豐二年（1079年）發生烏臺詩案，他被彈劾謗訕朝政，下獄幾乎喪命；經[[蘇轍]]、[[張方平]]、[[章惇]]、[[王安石]]等人營救及太皇太后曹氏勸諫，最終免死，貶至黃州。1080至1086年謫居黃州時，他住在名為「東坡」的農莊，「東坡居士」之號即由此而來。",
+"",
+"元祐更化時期，他又因反對盡廢新法等保守作為，受到舊黨斥退，仕途始終未能登上宰相之位。紹聖年間新黨的[[章惇]]為相，他再被貶至儋州（今海南島）。宋徽宗即位後遇赦北歸，1101年8月24日在常州病卒，享年64歲。南宋時加賜諡號「文忠」，並追贈太師。",
+"",
+"## 逸事",
+"",
+"蘇軾在新舊黨爭中兩邊不討好，侍妾[[王朝雲]]曾戲稱他是「一肚皮不合時宜」。宋代科考常以他的文章命題，當時學者有「蘇文熟，喫羊肉、蘇文生，嚼菜羹」的說法，足見其文在士子間的影響。",
+"",
+"謫居黃州時，他「深自閉塞，扁舟革履，放浪山水之間，與漁樵雜處」，並與[[張懷民]]交游，也結交禪門人士。當時[[佛印]]任廬山歸宗寺住持，與他時有往來，蘇軾留有[[戲答佛印偈]]。",
+"",
+"他與成都大慈寺的[[惟簡]]（寶月大師）相識長達四十年，是其緇侶往來中時間最長者；他曾應[[惟簡]]之請為大慈寺別院作記、代求紫衣師號、借出[[蘭亭]]摹本供摹刻，並在[[惟簡]]示寂後作[[寶月大師塔銘]]紀念。他著名的畫評[[畫水記]]，也是由大慈寺壽寧院中[[孫知微]]畫水之作的評論展開。",
+"",
+"## 著作與論述",
+"",
+"蘇軾的散文、詩、詞、賦均有成就，且善書法與繪畫。散文方面，他是唐宋四家（韓、柳、歐、蘇）之一，與[[韓愈]]並稱「韓潮蘇海」，與[[歐陽修]]並稱「歐蘇」；詩與[[黃庭堅]]並稱「蘇黃」，又與[[陸游]]並稱「蘇陸」。其詞「以詩入詞」，首開詞壇豪放一派，後世與南宋[[辛棄疾]]並稱「蘇辛」。書法名列北宋四大書法家（宋四家）之首，繪畫則開創湖州畫派，在題畫文學史上亦佔重要地位。",
+"",
+"傳世作品包括[[蘇軾文集]]、[[蘇軾詩集]]、詞集[[東坡樂府]]與[[東坡志林]]；宋人[[王宗稷]]收其作品編有[[蘇文忠公全集]]。他的作品總集[[蘇東坡全集]]又名「東坡七集」，包括前集、後集、續集、奏議集、外制集、內制集、應詔集等七種。最知名的賦是貶謫期間所寫的前後[[赤壁賦]]，書法代表作則有[[寒食帖]]。",
+"",
+"## 相關人物",
+"",
+"父親[[蘇洵]]與弟弟[[蘇轍]]同列唐宋八大家，三人並稱「三蘇」；[[蘇轍]]在烏臺詩案中為兄求情，自己也遭貶謫。主試官[[歐陽修]]在科考中賞識他的[[刑賞忠厚之至論]]，是其成名的重要提攜者。政治上，他與主導變法的[[王安石]]政見對立，卻也在烏臺詩案中受其營救；後來又與舊黨的[[司馬光]]、[[程頤]]等意見不合。文藝交游方面，他與[[黃庭堅]]並稱「蘇黃」，並與僧人[[佛印]]、[[惟簡]]長期往來。"
+].join("\n"),
+sources: [
+{ title: "Su Shi", url: "https://en.wikipedia.org/wiki/Su_Shi"},
+{ title: "苏轼", url: "https://zh.wikipedia.org/wiki/%E8%8B%8F%E8%BD%BC"},
+{ title: "【電子書】人生到處知何似：蘇東坡全集（上冊）－金石堂", url: "https://www.kingstone.com.tw/basic/2800000155419/?lid=theme_page_1500"},
+{ title: "蘇軾與成都大慈寺的因緣", url: "https://dlbs.liberal.ntu.edu.tw/FULLTEXT/JR-MAG/mag609497.pdf"}
+]
+},
+{
+id: "huang-tingjian",
+type: "人物",
+name: "黃庭堅",
+era: "北宋",
+years: "1045–1105",
+aliases: "魯直、山谷道人、豫章先生、涪翁、黃山谷",
+summary: "北宋詩人、書法家，江西詩派祖師，書法列宋四家之一，與蘇軾並稱「蘇黃」。一生捲入新舊黨爭，屢遭貶謫，崇寧四年病逝於宜州。",
+body: [
+"## 生平",
+"",
+"黃庭堅（1045–1105），字魯直，號山谷道人、豫章先生，晚號涪翁，洪州分寧（今江西九江市修水縣）人。父[[黃庶]]早逝，少年時隨舅[[李常]]游學。治平四年（1067）中進士，歷任汝州葉縣尉、大名府國子監教授、吉州太和知縣、德平鎮監等職。",
+"",
+"元豐元年（1078）前後，他任教授時初次與[[蘇軾]]通信，以詩文相投，[[蘇軾]]稱其「超軼絕塵」；元祐元年（1086）兩人終於在京師相見，同在館閣任職，唱和極多。黃庭堅與[[張耒]]、[[晁補之]]、[[秦觀]]同習藝於[[蘇軾]]門下，合稱「蘇門四學士」。元祐年間他除神宗實錄檢討官，主持編寫[[神宗實錄]]，後擢起居舍人。",
+"",
+"紹聖元年（1094）新黨復起，[[章惇]]、[[蔡卞]]等指其修史「多誣」，黃庭堅被貶涪州別駕、黔州安置，後移戎州。元符三年（1100）徽宗即位後一度放還，建中靖國元年改任舒州知府，旋又因病辭官。崇寧年間，[[趙挺之]]執政，其部下[[陳舉]]誣指黃庭堅所作[[荊南承天院記]]涉及誹謗，他再被放逐宜州（今廣西宜山）。崇寧四年（1105）病逝於宜州戍樓，享年六十一歲；大觀三年（1109）靈柩歸葬修水雙井祖墳之西。後朝廷追封太師、龍圖閣直學士，諡文節。",
+"",
+"## 逸事",
+"",
+"黃庭堅事親至孝，居官仍親自為母親洗滌便溺之具，母病一年日夜察問，母喪後築庵守墓，哀痛成疾，被列為二十四孝之一。",
+"",
+"他篤信佛教，亦慕道教，四十歲時寫[[發願文]]，發願素食、戒女色與飲酒。平日好飲茶，以茶代酒二十年，多次規勸外甥[[洪駒父]]戒酒；[[富弼]]稱他為「分寧一茶客」，洪州雙井茶亦因他的推廣而聞名。",
+"",
+"貶謫宜州時，官府不許他住在城關之內，他只得抱被留宿子城之南，後遷城頭破敗戍樓，卻終日讀書賦詩、舉酒浩歌，處之泰然，宜州人敬其曠達高潔，多來求詩求書、請教學問。",
+"",
+"他晚年仍敬[[蘇軾]]為師：據[[邵氏聞見後錄]]所載，他在室中懸[[蘇軾]]像，每日衣冠焚香作揖；有人問二人齊名高下，他離席驚避說：「庭堅望東坡，門弟子耳，安敢失其序哉？」",
+"",
+"## 著作與論述",
+"",
+"黃庭堅詩名尤盛，與[[蘇軾]]並稱「蘇黃」；[[朱弁]]在[[曲洧舊聞]]中說，[[蘇軾]]文章至黃州以後人莫能及，唯黃魯直詩時可抗衡。他開創江西詩派，主張襲用古人章句而創新其意義，手法重「點鐵成金」與「奪胎換骨」（換骨奪胎），影響後世深遠。詩文集有[[豫章黃先生文集]]，詞集有[[山谷琴趣外篇]]（即[[山谷詞]]）；弟子[[任淵]]為其詩作[[山谷詩集注]]。",
+"",
+"書法方面，他別樹一格，擅行書、草書，尤善草書，被評為縱橫奇倔、波瀾老成、收放自如，與[[蘇軾]]、[[米芾]]、[[蔡襄]]並稱「宋四家」。代表書作有[[諸上座帖]]、[[松風閣詩帖]]、[[李白憶舊遊詩帖]]、[[花氣詩帖]]、[[伏波神祠詩卷]]、[[黃州寒食詩卷跋]]等；故宮藏有其熙寧七年（1074）所書[[宋黃庭堅書七言絕句]]冊，行書十開。",
+"",
+"## 相關人物",
+"",
+"- [[蘇軾]]：師友。黃庭堅習藝於[[蘇軾]]，為蘇門四學士之首，與之唱和並稱「蘇黃」，晚年自稱其門弟子。",
+"- [[張耒]]、[[晁補之]]、[[秦觀]]：同門，同為蘇門四學士。",
+"- [[李常]]：舅父，黃庭堅父逝後隨其游學受教。",
+"- [[米芾]]、[[蔡襄]]：書壇同儕，與黃庭堅、[[蘇軾]]同列宋四家。",
+"- [[蔡卞]]、[[趙挺之]]：新黨政敵，先後以修史「多誣」及[[荊南承天院記]]誹謗之名將其貶謫。",
+"- [[任淵]]：弟子，為其詩作注，成[[山谷詩集注]]。"
+].join("\n"),
+sources: [
+{ title: "黃庭堅", url: "https://zh.wikipedia.org/wiki/%E9%BB%83%E5%BA%AD%E5%A0%85"},
+{ title: "Huang Tingjian", url: "https://en.wikipedia.org/wiki/Huang_Tingjian"},
+{ title: "黄庭堅", url: "https://ja.wikipedia.org/wiki/%E9%BB%84%E5%BA%AD%E5%A0%85"},
+{ title: "宋黃庭堅書七言絕句　冊 - 故宮", url: "https://digitalarchive.npm.gov.tw/Collection/Detail/13937?dep=P"},
+{ title: "黄庭坚 · 门人、诗友 ｜ 东坡行记", url: "https://sushi.laodeng.de/people/huangtingjian/"}
+]
+}
+,
+{
+id: "qin-guan",
+type: "人物",
+name: "秦觀",
+era: "北宋",
+years: "1049–1100",
+aliases: "太虛、少游、邗溝居士、淮海先生、淮海居士、秦七、山抹微雲君",
+summary: "北宋文人，蘇軾門人、「蘇門四學士」之一，書、文、詩、詞兼長，尤以婉約詞著稱。因新舊黨爭屢遭貶謫，1100年卒於北歸途中藤州。",
+body: `## 生平
+
+秦觀（1049–1100），揚州高郵（今江蘇高郵）人，字太虛，後改字少游，號邗溝居士、淮海先生。其家族早先世居江南，後遷高郵；皇祐元年（1049）祖父赴南康任官，行經江州（今江西九江）時秦觀出生，五歲返高郵。青年時志強氣盛，意圖攻略遼、夏，又與[[孫覺]]、[[道潛]]等文人交好。
+
+元豐元年（1078）舉進士不中，同年在徐州謁見[[蘇軾]]，作[[黃樓賦]]，[[蘇軾]]評價其有[[屈原]]、[[宋玉]]風采。元豐五年（1082）應禮部試不中；七年（1084）[[蘇軾]]途經江寧拜訪[[王安石]]，向其舉薦秦觀詩文，[[王安石]]讀後手不釋卷。元豐八年（1085）登進士第，先任定海主簿未赴任，又任蔡州教授，奉母赴任，同年改字少游。
+
+元祐五年（1090）因前宰相[[范純仁]]推薦得為京官，任太學博士、供職秘書省；六年遷秘書省正字，遭洛黨[[賈易]]攻擊而罷還原職；八年（1093）復為正字，又遷國史院編修、授左宣德郎。當時秦觀與[[黃庭堅]]、[[張耒]]、[[晁補之]]同在史館任職，時人並稱「蘇門四學士」。
+
+紹聖元年（1094）哲宗親政、打擊舊黨，秦觀因是[[蘇軾]]門人而遭牽連，出為杭州通判，途中再貶監處州酒稅；紹聖三年（1096）因請假抄寫佛書遭削職，謪放郴州；四年徙橫州；元符二年（1099）又徙雷州，與被貶瓊州的[[蘇軾]]隔海相望，常通書信。元符三年（1100）哲宗去世、徽宗即位，遭貶舊臣獲令內遷；六月秦觀與[[蘇軾]]在雷州相會，不久官復宣德郎；八月十二日，於北歸途中在藤州（今廣西藤縣）游光華亭時去世。死後其子[[秦湛]]停柩潭州；崇寧元年（1102）朝廷立元祐黨籍碑，內有秦觀，次年詔毀[[蘇軾]]、秦觀等人文集，四年詔除黨禁；政和年間遷葬無錫惠山，南宋建炎四年（1130）追贈直龍圖閣。
+
+## 逸事
+
+- 秦觀父親游學太學時對[[王觀]]極為欽佩，歸鄉後以其名字為兒子命名，是其名「觀」的由來。
+- 中進士之年（1085）改字「少游」，取自東漢[[馬少游]]。
+- 秦觀因[[滿庭芳]]「山抹微雲」一句得「山抹微雲君」之稱，成為其詞名廣傳的標誌之一。
+- 在處州任監酒稅期間，曾請假去抄寫佛書，因而遭削職、謪放郴州；贬謫生涯與其後期詞作的凄婉基調密切相關。
+- 北歸途中卒於藤州光華亭，年五十二歲；其子[[秦湛]]後將其遷葬無錫惠山。
+
+## 著作與論述
+
+秦觀書、文、詩、詞兼長，尤以詞作確立其在中國文學史上的地位。其詩文北宋時結集為[[淮海集]]三十卷，後加入生前早年編訂的[[淮海閒居集]]合為四十卷，又搜集遺漏之作編為六卷[[淮海集後集]]；南宋時將其詞作編為三卷[[淮海長短句]]（又稱[[淮海詞]]、[[淮海居士長短句]]）。現存最早的[[淮海集]]為南宋乾道年間高郵軍刻本，共四十九卷，為歷代主流刊本。今人[[徐培均]]整理其作品，統計存詩430餘首、詞110餘首、辭賦10篇、散文250餘篇；另有書論著作[[法帖通解]]，以及中國現存最早的完整蠶桑著作[[蠶書]]。
+
+秦詞感受柔婉纖細，基調凄涼哀傷，表達含蓄幽遠，用語輕淡曉暢，被認為是婉約詞藝術特色的典型體現，對[[周邦彥]]、[[李清照]]等詞人有深刻影響。其詞半數為愛情題材，多寫細緻情感，又受[[蘇軾]]以詞抒情寫志的影響，融入懷才不遇與身世坎坷之感；受[[歐陽修]]、[[柳永]]影響而去柳詞之「俗」，使婉約詞趨於雅化。代表作有[[鵲橋仙]]、[[踏莎行]]、[[滿庭芳]]、[[浣溪沙]]等。
+
+評價方面，[[蘇軾]]讚其「有屈宋之才」，書法亦獲[[蘇軾]]稱「有東晉風味」；[[王安石]]讚其詩「清新似鮑謝」；明人[[王世貞]]稱「少游詞勝書，書勝文，文勝詩」。[[四庫全書提要]]謂「觀詩格不及蘇、黃，而詞則情韻兼勝，在蘇、黃之上」；[[李清照]]於[[詞論]]評其「專主情致，而少故實」；亦有人批評秦詞過於柔弱，如[[胡仔]]認為「少游詞雖婉美，然格力失之弱」。
+
+## 相關人物
+
+- [[蘇軾]]：師長。秦觀為其門人，1078年在徐州謁見後深受賞識與舉薦；1094年後因是蘇門中人而屢遭貶謫，1100年北歸前與[[蘇軾]]在雷州相會。
+- [[黃庭堅]]、[[張耒]]、[[晁補之]]：同門友人。四人同在史館任職，並稱「蘇門四學士」。
+- [[王安石]]：賞識者。經[[蘇軾]]舉薦讀秦觀詩文，手不釋卷，並讚其詩清新似鮑謝。
+- [[孫覺]]、[[道潛]]：青年時期交好的文人。
+- [[范純仁]]：推薦者。1090年因其推薦，秦觀得為京官。
+- [[徐文美]]：妻，高郵富商之女，秦觀十九歲時娶之；子[[秦湛]]曾通判常州，後遷秦觀墓於惠山；女嫁[[范祖禹]]之子[[范溫]]。
+- [[柳永]]、[[歐陽修]]：詞風淵源；[[周邦彥]]、[[李清照]]則受秦詞深刻影響。`,
+sources: [
+{ title: "秦观 - 维基百科，自由的百科全书", url: "https://zh.wikipedia.org/wiki/%E7%A7%A6%E5%B0%91%E6%B8%B8"},
+{ title: "Qin Guan", url: "https://fr.wikipedia.org/wiki/Qin_Guan"},
+{ title: "秦觀 - 教育百科 | 教育雲線上字典", url: "https://pedia.cloud.edu.tw/Entry/WikiContent?title=%E7%A7%A6%E8%A7%80&search=%E7%A7%A6%E8%A7%80"},
+{ title: "秦觀（宋）簡介與63首作品，含《鵲橋仙》等 - 永恆墨詩", url: "https://eternalinkpoems.com/authors/10085"}
+]
+},
+{
+id: "dongpo-zhilin",
+type: "著作",
+name: "東坡志林",
+era: "北宋",
+years: "",
+aliases: "東坡手澤、手澤、東坡先生志林",
+summary: "《東坡志林》是北宋蘇軾隨手記下的筆記小品，經後人蒐集墨跡編成，內容涵蓋記游、懷古、修養、佛道、時事與論古等面向，是理解蘇軾晚年思想與日常學術生活的重要材料。",
+body: `## 作者與成書
+
+《東坡志林》作者為 [[蘇軾]]（1037–1101），字子瞻，號東坡居士，眉山人。書中諸條多為 [[蘇軾]] 隨手所記：有自署年月者，有讀某書後書此者，也有僅稱昨日、今日而不明何時者；其本非有意成書，亦無書名。後人蒐集其墨跡，命曰《手澤》；刊刻 [[蘇軾]] 文集者不欲以父書目之，故改題《志林》。 [[陳振孫]] 《書錄解題》著錄東坡《手澤》三卷，並注云即俗本大全集中所謂《志林》者，可見此書在南宋已有流傳與異名。
+
+此書卷帙歷來不一，蓋皆後人所分，多寡各隨其意。現存有五卷本、十二卷本等系統；五卷本以明萬曆 [[趙開美]] 刻本為常見底本，附 [[焦竑]] 評點。書中條目大抵起於 [[蘇軾]] 黃州貶謫以後，終於其卒年1101年；1100年 [[蘇軾]] 自海南北歸途中致書 [[鄭靖老]]，仍自言《志林》未成，亦見其生前並未親自定稿編次。
+
+## 內容概要
+
+全書以筆記小品為主，長短不拘，兼記游歷、懷古、修養、疾病、夢寐、學問、命分、送別、祭祀、兵略、時事、官職、致仕、隱逸、佛教、道釋、異事、技術、四民、古迹、玉石、井河、卜居、亭堂、人物等類。五卷本卷五另收十三篇論古長文，集中評論古代人物與史事。
+
+書中既有黃州時期夜遊承天寺一類的冥想小品，也有與 [[佛印]] 論佛的往來記錄、飲食酒食的札記、海南晚年條目，以及考據經典、評論 [[孟子]]、《易經》與 [[王安石]] 變法的文字。題材雖雜，卻能見 [[蘇軾]] 在詩文之外如何讀書、觀物、論史與自省。
+
+## 影響與評價
+
+《東坡志林》被視為 [[蘇軾]] 主要的筆記著作之一，是研究其日常思想生活與晚年心境的重要來源。近人指出，此書在 [[蘇軾]] 著作中別具一格，反映他最後二十年思想的複雜與變化，其中亦包括較私密、不輕易形諸正式詩文的見解。
+
+由於此書出於後人蒐輯，文本層次較為複雜：五卷本曾經較大幅度的增刪，未必能完全反映原貌；十二卷本形成較早，保存原貌較多。現代通行整理本有 [[王松齡]] 點校的《東坡志林》《仇池筆記》合刊本（中華書局，1981年）。
+
+## 相關人物與著作
+
+本書與 [[蘇軾]] 的另一筆記 [[仇池筆記]] 關係密切，兩書內容多有重疊，可互為參照。[[陳振孫]] 《書錄解題》對《手澤》的著錄，是考證本書異名與早期卷帙的重要依據；清修《四庫全書》亦曾為此書撰寫提要，辨明其成書性質。書中涉及的同時代人物與論題，如與 [[佛印]] 的佛學往還、對 [[王安石]] 變法的批評，皆可與 [[蘇軾]] 的詩文、書信相互印證。`,
+sources: [
+{ title: "東坡志林-- 聞分館君", url: "https://ask.bunkankun.org/KR3/KR3j/KR3j0094"},
+{ title: "Google Books", url: "https://www.google.com.tw/books/edition/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/N3zfBQAAQBAJ?hl=zh-TW&sa=X&ved=2ahUKEwiFvoKSx6SYAxX4v4kEHfv8Id4QiqUDegQIDRAI"},
+{ title: "Dongpo Zhilin — Edgepedia", url: "https://www.edgechat.ai/dongpo-zhilin"}
+]
+},
+{
+id: "wang-anshi",
+type: "人物",
+name: "王安石",
+era: "北宋",
+years: "1021–1086",
+aliases: "介甫、半山、半山老人、臨川先生、王荊公、王文公、荊國公",
+summary: "北宋政治家、文學家與思想家，唐宋八大家之一。熙寧年間在宋神宗支持下主持變法，推行新法，對宋代財政、軍事與學術產生深遠影響。",
+body: `## 生平
+
+王安石，字介甫，號半山，撫州臨川（今江西撫州）人，父 [[王益]] 官至都官員外郎。據《[[宋史]]》記載，他「少好讀書，一過目終身不忘」，屬文動筆如飛；友人 [[曾鞏]] 將其文章帶給 [[歐陽修]]，歐陽修為之延譽。
+
+慶曆二年（1042）考中進士，名列第四，先後任簽書淮南判官、鄞縣知縣、舒州通判等地方官職。在鄞縣任內修築堤堰、浚治陂塘，並將官穀貸與百姓、秋後加息償還，使官倉新陳相易。二十餘年的地方經驗，使他對財政與吏治問題有深刻認識。嘉祐三年（1058）上《[[上仁宗皇帝言事書]]》，即所謂「萬言書」，主張效法先王之政的精神、改革法度，其後執政時的政策多源於此書。
+
+熙寧元年（1068）入朝，次年任參知政事，熙寧三年（1070）拜相，在 [[宋神宗]] 支持下推行熙寧變法（王安石變法）。新法包括農田水利、青苗、均輸、保甲、免役、市易、保馬、方田諸法，目的在節省政府開支、增加財政收入並強化北方軍備；教育方面則推行太學三舍法，並以《[[三經新義]]》為科舉與學校的經學依據。變法引發朝廷新舊兩派激烈衝突，史稱新舊黨爭。熙寧七年（1074）一度罷相，翌年復相，熙寧九年（1076）再度去職，退居江寧。元祐元年（1086）卒於江寧，享年六十四歲，諡「文」，封荊國公，世稱王荊公、王文公。
+
+## 逸事
+
+《[[宋史]]》載王安石早年屢辭館閣之命：同修起居注的敕命送到府上，他拒不受，閣門吏隨而拜之，他「則避於廁」，吏將敕命置於案上離去，他又追還之，上章辭謝八九次才接受。其恬退之名因此為士大夫所稱道，[[文彥博]] 曾推薦朝廷越級提拔他，以激勵奔競之風。
+
+又載鬥鶉一案：少年因友人強取其鬥鶉而追殺之，開封府判死刑，王安石援律反駁，認為強取即屬盜，追而殺之是捕盜，雖致人死亦不應論罪，並彈劾開封府失入之誤，顯示其議論高奇、果於自用的性格。
+
+後世流傳「三難蘇學士」的故事，謂 [[蘇軾]] 在王安石書房見其未成菊花詩，誤以為秋菊不落瓣而妄加批改，後被派往黃州親見秋菊落瓣，方知王詩不誤。此事經明代 [[馮夢龍]] 演述而廣為人知，屬後世小說敷演，不宜全作史實看待，然可見後人以「君子之交淡如水」形容二人關係的文化想像。
+
+## 著作與論述
+
+王安石文思敏捷，被後世列為唐宋八大家之一，[[歐陽修]] 曾以詩稱讚其才華。其詩文今存《[[臨川先生文集]]》及《[[臨川集拾遺]]》等。
+
+經學方面，他創立在當時影響卓著的荊公新學，主編《[[三經新義]]》，包括《詩義》《書義》《周禮義》，作為學校與科舉的定本；其中《周禮義》後以《[[周官新義]]》傳世，《詩義》則有後人輯佚的《[[詩義鉤沉]]》。其思想以儒學為本而重實務，深受《[[周禮]]》影響，也汲取 [[荀子]]、[[韓非子]] 等說，後世學界常結合其變法實踐討論他與法家的關係。他對佛、道二教亦有著述。
+
+此外，他編有《[[唐百家詩選]]》，反映其唐詩觀。政論方面以嘉祐三年《[[上仁宗皇帝言事書]]》最具代表性，提出「因天下之力以生天下之財，取天下之財以供天下之費」等主張，為日後新法的思想綱領。
+
+## 相關人物
+
+- [[宋神宗]]：在藩邸時已聞王安石之說，即位後召其入朝並全力支持變法，是新法得以推行的君主。
+- [[歐陽修]]：早年經 [[曾鞏]] 引介而賞識王安石文章，為之延譽，並曾推薦其任諫官。
+- [[曾鞏]]：友人，攜王安石文章入京示 [[歐陽修]]，為其揚名。
+- [[司馬光]]：反對新法的保守派領袖之一，與王安石在變法問題上立場對立。
+- [[蘇軾]]：年輕十六歲的後輩文人，因反對新法而與王安石政爭，文學上則同為一代大家，後世有「三難蘇學士」故事流傳。
+- [[韓維]]：在神宗藩邸任記室時常稱引王安石之說，使神宗想見其人，對其入朝有引薦之功。`,
+sources: [
+{ title: "王安石 - 维基百科，自由的百科全书", url: "https://zh.wikipedia.org/zh-hans/%E7%8E%8B%E5%AE%89%E7%9F%B3"},
+{ title: "宋史·列傳·卷八十六_全文_原文_翻譯_解釋_意思_心得_中華古詩文古書籍網", url: "https://www.arteducation.com.tw/guwen/bookv_46653FD803893E4F315CAA8686CD58D6.html"},
+{ title: "Wang Anshi 王安石", url: "http://www.chinaknowledge.org/History/Song/personswanganshi.html"},
+{ title: "Wang Anshi | Biography | Research Starters | EBSCOhost", url: "https://www.ebsco.com/research-starters/biography/wang-anshi/"},
+{ title: "Wang Anshi and Su Shi Set the Standard", url: "https://sonoma.substack.com/p/wang-anshi-and-su-shi-set-the-standard"},
+{ title: "臺灣書目整合查詢系統", url: "https://metadata.ncl.edu.tw/blstkmc/blst2ndtp?PAGE=authorDetail&authCode=AC000207642"}
+]
+},
+{
+id: "zeng-gong",
+type: "人物",
+name: "曾鞏",
+era: "北宋",
+years: "1019–1083",
+aliases: "子固、南豐先生、文定",
+summary: "北宋散文家、政治家，字子固，唐宋八大家之一。以古雅平正的議論散文和校勘古籍聞名，師承歐陽修，與王安石終生交好而對新法持保留態度。",
+body: `## 生平
+
+曾鞏生於宋天禧三年（1019年），建昌南豐（今江西南豐）人，字子固，世稱南豐先生，父親為[[曾易占]]。自幼勤奮博聞，十二歲作《六論》，十六歲即篤志於古文。十八歲隨父遷至玉山縣，遊覽當地山水，寫成[[遊信州玉山小岩記]]。二十歲時上書[[歐陽修]]並獻《時務策》，得其賞識，成為[[歐陽修]]的學生，世稱「歐曾」，尚未入仕已參與時政討論，並與[[范仲淹]]等人有書信往來。
+
+慶曆二年（1042年）首次參加進士考試落榜，[[歐陽修]]作[[送曾鞏秀才序]]鼓勵送行。嘉祐二年（1057年）進士及第，與[[蘇軾]]、[[蘇轍]]同年。歷任太平州司法參軍、館閣校勘、集賢校理、越州通判，後先後知齊州、襄州、洪州、福州、明州、亳州、滄州等地。為地方官時注重民政：越州遇荒年，諭示富戶售糧予貧民，又由政府出谷五萬石貸予農民作種子；在齊州除去惡霸；在襄州親自調查審問獄案，開釋無辜良民一百餘人。
+
+宋神宗頗賞識其才，多次召見討論國家大計，讚許他「節用為理財之要」之議。元豐四年（1081年）任史館修撰，編纂五朝史綱；元豐五年（1082年）拜中書舍人。元豐六年（1083年）因母喪免官，四月十一日卒於江寧府。南宋理宗時追諡「文定」，故後世亦稱曾文定公。
+
+## 逸事
+
+嘉祐二年（1057年）省試時，點檢試卷官[[梅聖俞]]發現[[蘇軾]]的[[刑賞忠厚之至論]]，推薦給主考官[[歐陽修]]。據傳[[歐陽修]]驚其才，卻因試卷糊名，疑為弟子曾鞏所作，遂將該卷置為第二，將原第二名取為第一，成為科舉史上的著名軼聞。
+
+曾鞏離開齊州時，當地百姓堵住橋頭、關閉城門，懇切挽留，深見其為政得民心。
+
+文壇曾長期爭論曾鞏「不能詩」：[[彭淵材]]有「恨曾子固不能作詩」之說，其學生[[秦觀]]亦認為他不會作詩，另一學生[[陳師道]]說他「短於韻語」；後世如元初[[劉壎]]則為其詩辯護，主張應以賦體觀之。此一筆墨官司延續至清代。
+
+## 著作與論述
+
+曾鞏為「唐宋八大家」之一，散文成就最著。文風「古雅平正」，平易簡樸而謹嚴明潔，長於議論、引經據典，結構嚴密而章法有度；序跋、雜記尤為擅長，清代桐城派古文家高其地位，以為其文易於模仿學習。代表作有[[墨池記]]、[[寄歐陽舍人書]]、[[戰國策目錄序]]、[[救災議]]、[[越州趙公救災記]]等。[[姚鼐]]評其目錄之序「子固獨優」。
+
+其詩作存世約四百首，七言絕句清新雅淡，亦有佳作，惟詩名不及文名。
+
+曾鞏另一重要成就在整理校勘古籍、編校史書，曾校勘[[戰國策]]、[[說苑]]、[[新序]]、[[列女傳]]、[[梁書]]、[[陳書]]、[[南齊書]]、[[李太白集]]等，每校一書必撰序文或敘錄，以辨章學術、考鏡源流；現存[[戰國策]]三十三篇本即經其再校訂，若非其訪求採錄，[[戰國策]]、[[說苑]]或已散失。
+
+思想上本於六經，屬儒學體系，強調「仁」與「致誠」。政治上反對兼併，主張發展農業、廣開言路。對[[王安石]]變法看法有所不同，認為法愈密則弊愈多，但不主張死守成法，在[[戰國策目錄序]]提出「法者，所以適變也，不必盡同；道者，所以立本也，不可不一」；任齊州時亦能力行保甲之法。
+
+主要著作有[[元豐類稿]]五十卷、[[續元豐類稿]]四十卷、[[外集]]、[[隆平集]]三十卷等。[[王安石]]稱「曾子文章世稀有，水之江漢星之鬥」；[[蘇軾]]稱其在[[歐陽修]]門下「獨超軼」；[[朱熹]]亦稱道其文。
+
+## 相關人物
+
+- [[歐陽修]]：老師。曾鞏二十歲獻策受其賞識而入門，落榜時又得其作序鼓勵，師生並稱「歐曾」。
+- [[蘇軾]]：同年進士。嘉祐二年同榜及第，省試時[[歐陽修]]曾誤認[[蘇軾]]試卷為曾鞏所作；[[蘇軾]]對曾鞏文章評價甚高。
+- [[王安石]]：終生友人。約於慶曆年間相識，交誼深厚；曾鞏對新法持批判態度，曾直接致書勸其反省，[[王安石]]則高度推崇其文學與為人。
+- [[秦觀]]：學生。曾評老師不擅作詩，參與了曾鞏詩才之爭。
+- [[陳師道]]：學生。評曾鞏「短於韻語」。
+- [[曾易占]]：父親。曾鞏十八歲時隨其赴玉山任所。`,
+sources: [
+{ title: "曾鞏 - 維基百科，自由的百科全書", url: "https://zh.wikipedia.org/zh-hk/%E5%8D%97%E4%B8%B0%E5%85%88%E7%94%9F"},
+{ title: "Zeng Gong", url: "https://en.wikipedia.org/wiki/Zeng_Gong"},
+{ title: "曾鞏 - 教育百科 | 教育雲線上字典", url: "https://pedia.cloud.edu.tw/Entry/WikiContent?title=%E6%9B%BE%E9%9E%8F"},
+{ title: "曾鞏", url: "http://ja.wikipedia.org/wiki/曾鞏"}
+]
+},
+{
+id: "su-shi-wen-ji",
+type: "著作",
+name: "蘇軾文集",
+era: "北宋",
+years: "",
+aliases: "東坡先生全集、蘇文忠公全集",
+summary: "《蘇軾文集》是北宋文學家蘇軾文章的彙編，其文本源流可上溯至明代茅維輯編、項煜序本的蘇文全集。現代通行整理本由孔凡禮點校，1986年由中華書局出版，後又經修訂收入《儒藏》精華編。",
+body: `## 作者與成書
+
+作者為[[蘇軾]]（1037–1101），字子瞻，一字和仲，自號東坡居士，眉山人；與父[[蘇洵]]、弟[[蘇轍]]並稱「三蘇」，同列唐宋八大家。《蘇軾文集》並非作者生前一次編定的單行本，而是後世層累輯編的成果：自宋至明，蘇文刊本叢雜，有《[[東坡集]]》《[[東坡續集]]》等詩文合刊本，也有《[[經進東坡文集事略]]》等選本及《[[應詔集]]》等單集本。
+
+明成化四年，[[程宗]]將詩文分類編輯，刊《[[蘇文忠公全集]]》一百一十卷，即所謂《[[東坡七集]]》。萬曆三十四年，[[茅維]]首次將全部蘇文單獨輯集，分類合編為七十五卷；明末[[項煜]]取茅氏原板續印並自撰序文，項序本在明末清初多次重刻，流傳甚廣。茅、項二序稱其書為《蘇文忠公全集》，正文則稱《東坡先生全集》，故二名可視為本書底本的異稱。
+
+現代整理本由[[孔凡禮]]點校，1986年由中華書局出版，全六冊，列入「中國古典文學基本叢書」；其後多次重印並增補佚文。2009年，《[[儒藏]]》精華編第214至216冊再收此書，由孔凡禮依該叢書體例修訂，以項煜序本為底本，補入[[焦竑]]序與茅維自序，刪去底本末二卷所收之詞，定名為《蘇軾文集》，並增補佚文資料附於書後。
+
+## 內容概要
+
+本書以收錄蘇軾之文為主，涵蓋制、奏議、尺牘、題跋雜記以及《[[莊子解]]》等篇章；其詩、詞則另有《[[蘇軾詩集]]》《[[東坡樂府]]》等分體整理本可相參照。校點時曾以宋刊《東坡集》殘本、《東坡後集》殘本、《經進東坡文集事略》、《應詏集》及明刊《東坡七集》等十一種刊本通校，並參校金石碑帖、宋人別集、年譜、宋元筆記與前人校勘成果；涉及制、奏議、尺牘、題跋雜記等文體時，又分別取《[[宋大詔令集]]》《[[歷代名臣奏議]]》《[[東坡志林]]》等書參校。由於歷代版本題名與卷帙不一，引用時宜註明所據版本。
+
+## 影響與評價
+
+蘇軾散文在文學史上地位甚高，與[[韓愈]]並稱「韓潮蘇海」，與[[歐陽修]]並稱「歐蘇」；宋代科考常以蘇文命題，當時甚至有「蘇文熟，吃羊肉；蘇文生，嚼菜羹」之說。就版本而言，《東坡七集》雖久負盛名，但收文不全，題跋雜記與尺牘收錄尤少，且文體散見各集，翻檢不便；茅維刻本雖印製不精、誤字較多，卻搜羅廣博、資料齊全、編排大體合理，被評為瑜遠勝瑕。孔凡禮點校本自1986年出版後多次重印並持續增補佚文，2009年又經修訂收入《儒藏》，是今日閱讀與研究蘇文的重要整理本。
+
+## 相關人物與著作
+
+- [[蘇軾]]：原作者，本書所收文章皆出其手。
+- [[茅維]]：明代編者，首次將全部蘇文單獨輯集分類合編。
+- [[孔凡禮]]：現代點校者，主持中華書局本與《儒藏》本的整理修訂。
+- 《[[東坡志林]]》：同為蘇軾著作，《儒藏》本校點時曾取以參校。
+- 《[[東坡七集]]》：明代程宗所編蘇文重要版本，然收文未全。
+- 《[[蘇軾詩集]]》與《[[東坡樂府]]》：分別收錄蘇軾詩、詞，與本書構成互補的分體文集。`,
+sources: [
+{ title: "《儒藏》精华编第214-216册介绍：《苏轼文集》-北京大学《儒藏》编纂与研究中心", url: "https://ruzang.pku.edu.cn/info/1053/1971.htm"},
+{ title: "Item Details | Chamo", url: "https://webcat.hkpl.gov.hk/lib/item?id=chamo:42444&fromLocationLink=false&theme=WEB_ALL"},
+{ title: "苏轼 - 维基百科，自由的百科全书", url: "https://zh.wikipedia.org/zh-hans/%E8%8B%8F%E8%BD%BC"}
+]
+},
+{
+id: "su-zhe",
+type: "人物",
+name: "蘇轍",
+era: "北宋",
+years: "1039–1112",
+aliases: "子由、同叔、潁濱遺老、小蘇、蘇子由、蘇文定公",
+summary: "蘇轍（1039–1112），字子由，眉州眉山人，蘇洵次子、蘇軾之弟，與父兄並稱「三蘇」，同列唐宋八大家。歷仕仁宗至徽宗朝，因反對新法及黨爭屢遭貶謫，晚年退居許州，著有《欒城集》等。",
+body: `## 生平
+
+蘇轍生於宋仁宗寶元二年（1039），眉州眉山（今四川眉山）人，為[[蘇洵]]與程氏的次子、[[蘇軾]]之弟。字子由，一字同叔，世稱「小蘇」；父子三人並稱「三蘇」，俱在唐宋八大家之列。
+
+嘉祐二年（1057），蘇轍與兄[[蘇軾]]同登進士，當時主考官為[[歐陽修]]。不久母親程氏病卒，兄弟返鄉守喪。嘉祐六年（1061）兄弟又同舉制科，蘇轍在御試制科策中極言朝政得失，指斥仁宗歌舞飲酒、優遊無度；[[司馬光]]將其置於第三等，胡宿以為不遜、力請黜之，仁宗則以「以直言召人，而以直言棄之，天下將謂我何」為由，仍第以四等，除商州軍事推官。其後因兄任鳳翔簽判，蘇轍奏請留京侍父；英宗治平二年（1065）出任大名府留守推官，次年[[蘇洵]]病逝，兄弟扶喪還蜀安葬。
+
+神宗熙寧二年（1069）蘇轍還朝，上書召對，為制置三司條例司檢詳文字；因與[[王安石]]議新法不合，上狀批評新法，遂請去職，出為河南府推官等職。他尤其反對青苗法，認為地方官吏會從中漁利。[[蘇軾]]因烏台詩案獲罪時，蘇轍上書請求以自己的官職為兄贖罪，亦遭連坐，被貶為筠州監鹽酒稅。
+
+元祐元年（1086）哲宗即位、高太皇太后聽政，[[司馬光]]等當國、盡廢新法，召蘇轍還朝，歷任右司諫、起居郎、中書舍人、戶部侍郎、翰林學士、吏部尚書、御史中丞、尚書右丞，以至門下侍郎。此期間所上奏議今存一百五十餘篇；他反對文彥博等人的回河之論，主張「因其舊而修其未完」，並主張歸還神宗時所占西夏領土，斥責邊臣生事邀功。紹聖元年（1094）新黨再得勢，蘇轍屢遭貶官、遷徙不定。
+
+徽宗時蘇轍已入晚年，退居許州（今河南許昌），在潁水濱築遺老齋，自號「潁濱遺老」；蔡京掌權後又降官，他閉門學禪、整理著作。政和二年（1112）卒於許州潁川，享年七十四歲（虛歲），與兄[[蘇軾]]合葬郟縣小峨眉山；追復端明殿學士，南宋孝宗淳熙年間追諡「文定」。
+
+## 逸事
+
+蘇轍早年留京候官期間，曾拜謁[[歐陽修]]，又欲與韓琦會面而寫下〈上樞密韓太尉書〉，為其青年時期的名篇。教育百科另載少年蘇轍隨兄遊巫山、當面改動兄長對聯的軼事，惟所見摘要文字殘缺，詳情待考。
+
+兄弟情誼是蘇轍生平的重要側面：烏台詩案中他願以官職為[[蘇軾]]贖罪；研究[[蘇軾]]徐州時期交游的論文亦指出，[[蘇軾]]此期作品常出現「夜雨對床」的意象，反映兄弟二人的深厚情誼。蘇轍晚年還寫有〈亡兄子瞻端明墓誌銘〉。
+
+## 著作與論述
+
+蘇轍的詩文總集為[[欒城集]]，包括《後集》《三集》，共八十四卷（正集五十卷、後集二十四卷、三集十卷），另有[[欒城應詔集]]。經史子學方面著有[[詩集傳]]、[[春秋集解]]十二卷、[[孟子解]]、[[論語拾遺]]、[[古史]]六十卷、[[老子解]]二卷等；筆記則有[[龍川略志]]十卷與[[龍川別志]]。部分著作的卷數在不同來源記載不一，如[[詩集傳]]有二十卷、二十六卷兩說，待考。
+
+在政論上，蘇轍以直言敢諫著稱：制科策直指仁宗怠政，熙寧年間批評[[王安石]]新法、反對青苗法，元祐年間又就回河、西夏邊事屢上奏議。文學評價方面，其詩被認為雖不及兄[[蘇軾]]，但鷹揚淡泊、沈靜簡潔，反映其沉靜的性格；他亦能書法。
+
+## 相關人物
+
+- [[蘇軾]]：兄長。兄弟同年登進士、同舉制科，烏台詩案中蘇轍願以官贖兄罪，死後亦與兄合葬。
+- [[王安石]]：政見對立者。蘇轍在制置三司條例司任內批評新法、反對青苗法，因而得罪[[王安石]]而外放。
+- [[蘇洵]]：父親。蘇轍為其次子，早年曾留京侍父，父卒後與兄扶喪還蜀。
+- [[歐陽修]]：嘉祐二年進士考試的主考官，蘇轍進士及第後曾拜謁之。
+- [[司馬光]]：制科考試中力舉蘇轍，元祐年間當國時又召其還朝任諫官。
+- [[曾鞏]]：同列唐宋八大家的北宋古文家。`,
+sources: [
+{ title: "苏辙", url: "https://zh.wikipedia.org/wiki/%E8%8B%8F%E8%BE%99"},
+{ title: "蘇轍 - 教育百科 | 教育雲線上字典", url: "https://pedia.cloud.edu.tw/Entry/WikiContent?title=%E8%98%87%E8%BD%8D"},
+{ title: "蘇轍", url: "http://ja.wikipedia.org/wiki/蘇轍"},
+{ title: "臺灣書目整合查詢系統", url: "https://metadata.ncl.edu.tw/blstkmc/blst2ndtp?PAGE=authorDetail&authCode=AC000207760"},
+{ title: "蘇軾徐州時期交游研究 - 中國優秀碩士學文論文全文數據庫", url: "http://cnki.sris.com.tw/KCMS/detail/detail.aspx?filename=1022624234.nh&dbcode=CMFD&dbname=CMFDTEMP"}
+]
+},
+{
+id: "ouyang-xiu",
+type: "人物",
+name: "歐陽修",
+era: "北宋",
+years: "1007–1072",
+aliases: "歐陽脩、永叔、醉翁、六一居士、歐陽文忠公",
+summary: "北宋文學家、史學家與政治家，字永叔，號醉翁、晚號六一居士，為唐宋八大家之一。他領導北宋詩文革新，主修《新唐書》並獨撰《新五代史》，官至參知政事。",
+body: `## 生平
+
+歐陽修（1007–1072），名一作「脩」，字永叔，號醉翁，晚號六一居士，籍貫吉州廬陵縣（今江西吉安），生於綿州（今四川綿陽）。他四歲喪父，隨母親鄭氏前往隨州，投靠叔父[[歐陽曄]]，並在隨州成長。家貧無錢買紙筆，母親曾以蘆葦杆在灰土上教他認字，後世傳為「畫荻教子」的故事。
+
+天聖八年（1030年），歐陽修進士及第，初任西京留守推官，與[[尹洙]]、[[梅堯臣]]、[[蘇舜欽]]等人交游，開始倡導古文，已負文名。入朝為館閣校勘後，[[范仲淹]]因言事被貶，歐陽修寫[[與高司諫書]]責備司諫[[高若訥]]，因而被貶為夷陵令。慶曆三年（1043年），他任知諫院，積極參與[[范仲淹]]領導的慶曆新政，連上奏疏論內政外交，並撰[[朋黨論]]，主張小人無朋、君子有朋。
+
+其後他屢經外任，曾出知滁州、揚州、潁州等地。至和元年（1054年）後任翰林學士，受命修撰[[新唐書]]。嘉祐二年（1057年）知貢舉時，他痛抑險怪奇澀的「太學體」，凡作此類文者皆黜落，場屋文風因而改變。歐陽修歷仕仁宗、英宗、神宗三朝，官至樞密副使、參知政事。晚年因濮議及論[[王安石]]青苗法等事屢求退，熙寧四年（1071年）以太子少師致仕，次年卒於潁州，諡文忠。
+
+## 逸事
+
+歐陽修知嘉祐二年貢舉、黜落太學體後，向之浮薄者曾伺他外出，聚噪於馬首，街邏不能制止；然而科場習氣自此遂變，成為他革新文風的著名事跡。
+
+他雖以文章名世，卻認為政事重於文章。學者求見時，他所談多為吏事，並說：「文章止於潤身，政事可以及物。」他歷任數郡，治政主張寬簡不擾，所至百姓稱便；但他所謂寬簡並非放縱廢弛，而是「不為苛急」「不為繁碎」。
+
+歐陽修母親曾述其父為吏時常夜燭治獄書，為犯死罪者求生不得便廢書而嘆，歐陽修聞之終身服膺。史傳亦稱他獎掖後進如恐不及，所賞識提攜者後多成為聞人；篤於朋友，生則振掖，死則調護其家。
+
+## 著作與論述
+
+歐陽修是唐代[[韓愈]]、[[柳宗元]]所倡古文運動的繼承者與推動者，也是北宋詩文革新的領袖。其散文平易自然、韻味深美，詩歌平易清新，為宋詩奠定基礎；辭賦則開創文賦的新體裁。[[蘇軾]]評其文說：「論大道似韓愈，論事似陸贄，記事似司馬遷，詩賦似李白。」
+
+史學方面，他與[[宋祁]]合修[[新唐書]]，又私下編纂[[五代史記]]七十四卷，後世稱為[[新五代史]]，兩書皆列入二十四史。他在[[新五代史]]中創〈死節傳〉，表揚以身殉國、保存節義之士。經學上，他開創宋人直接解經、不依注疏的新風氣；易學上打破易傳的權威地位。
+
+他又好古嗜學，廣泛搜集周、漢以降金石遺文，編成[[集古錄]]，為金石學開山之作。晚年所著[[六一詩話]]以詩人軼事及詩歌評論為主，為詩話一體的先聲；[[歸田錄]]則記載知名士大夫軼事傳聞。早年所撰[[洛陽牡丹記]]論述牡丹品種、培植與洛陽賞花盛況，是現存最早專記花卉的花譜。他的詩文自編為[[居士集]]，後世所編全集稱[[歐陽文忠公集]]。
+
+政治思想上，歐陽修本於儒家，主張治術寬簡、改革緩進，與[[王安石]]的激烈改革取向有異。他重視吏治與人才考績，主張財政量入為出、不可巧立名目徵斂，並為荒年留下儲備；同時同情貧民，批評冗兵、土地兼併與力役過重等弊病。
+
+## 相關人物
+
+- [[范仲淹]]：歐陽修曾為其被貶而上書抱屈，並參與其領導的慶曆新政。
+- [[尹洙]]、[[梅堯臣]]：早年交游倡和的友人，共同推動古文與詩風革新。
+- [[宋祁]]：與歐陽修合修[[新唐書]]。
+- [[蘇軾]]、[[蘇轍]]：歐陽修賞識[[蘇洵]]父子，認為軾、轍必顯於世；[[蘇軾]]後來高度評價其文章。
+- [[曾鞏]]：為歐陽修所賞識提攜的後進之一。
+- [[王安石]]：早年亦受歐陽修賞識，後來兩人改革主張相異，歐陽修論青苗法而為[[王安石]]所詆。`,
+sources: [
+{ title: "欧阳修", url: "https://zh.wikipedia.org/wiki/%E6%AC%A7%E9%98%B3%E4%BF%AE"},
+{ title: "丁编传记 第三十四章欧阳修_中国通史（第七卷）_白寿彝_元元阅读网", url: "https://www.readcn.cn/zhongguotongshidiqijuan/56761.html"},
+{ title: "歐陽修 - 维基百科，自由的百科全书", url: "https://zh.wikipedia.org/wiki/%E6%AD%90%E9%99%BD%E4%BF%AE"},
+{ title: "歐陽修 的意思、注音與解釋 | 教育百科", url: "https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%AD%90%E9%99%BD%E4%BF%AE"}
+]
+},
+{
+id: "fan-zhongyan",
+type: "人物",
+name: "范仲淹",
+era: "北宋",
+years: "989–1052",
+aliases: "希文（字）、范履霜、朱說、范文正公",
+summary: "北宋政治家、文學家與軍事家，字希文，諡文正。曾修築海堤、守禦西北邊陲並主持慶曆年間改革，以岳陽樓記中「先天下之憂而憂，後天下之樂而樂」最為人熟知。",
+body: `## 生平
+
+范仲淹生於宋太宗端拱二年（989），蘇州吳縣人。父[[范墉]]早逝，母[[謝氏]]改嫁淄州長山[[朱文翰]]，他一度改名朱說，隨母與繼父在長山讀書。成年後得知身世，於大中祥符四年（1011）辭別母親，赴睢陽應天府書院，拜大儒[[戚同文]]為師，苦讀不輟。
+
+大中祥符八年（1015）登進士第，任廣德軍司理參軍，迎母奉養，並恢復范姓。此後歷任地方官，在泰州一帶倡議修築海堤，與友人[[滕宗諒]]協力修成通州、泰州、楚州、海州周邊海堰，百姓稱為「范公堤」。天聖四年（1026）母喪守制期間，南京留守[[晏殊]]邀他任應天府學教授；服除後又經[[晏殊]]推薦，任秘閣校理。
+
+入朝後，范仲淹屢次上書議政。天聖三年（1025）的[[奏上時務書]]已提出救文弊、復武舉、重三館之選、賞直諫之臣等主張。後因呈[[百官圖]]並作四論譏切時政，與宰相[[呂夷簡]]衝突，被貶知饒州；[[余靖]]、[[尹洙]]、[[歐陽修]]等人或上言聲援、或移書責備諫官，因而相繼坐貶，朝中「朋黨」之論由此興起。
+
+[[趙元昊]]反叛後，范仲淹受命守邊，曾以龍圖閣學士身分與[[韓琦]]並任陝西經略安撫副使等職，兼領延州、環州、慶州等邊地。他號令嚴明、愛護士卒、訓練民眾、提拔賢才，採取「屯田久守」方針，對羌族恩威並施，守邊數年使敵人不敢輕犯。
+
+慶曆三年（1043）官至參知政事，在天章閣召對時呈[[答手詔條陳十事]]，提出明黜陟、抑僥倖、精貢舉、擇官長、均公田、厚農桑、修武備、減徭役、覃恩信、重命令十項改革方案。改革因規模闊大、觸動既得利益而遭保守派反對，慶曆五年（1045）他被罷去參知政事，出撫河東、陝西。
+
+皇祐四年（1052），范仲淹由青州調任潁州途中病逝於徐州，贈兵部尚書，諡文正；[[宋仁宗]]親書「褒賢之碑」，神道碑文由[[歐陽修]]撰寫，同年葬於洛陽伊川萬安山南麓。靖康元年（1127）追封魏國公。
+
+## 逸事
+
+- **斷虀畫粥**：少年讀書時生活清苦，據載他寄住長白山醴泉寺期間，每日只煮一鍋粥，配醃製虀菜分為四份，早晚分食，讀書三年；後在應天府書院亦「晝夜不息」，冬日疲甚便以水沃面，食不給時以糜粥繼之。
+- **范履霜**：他好彈琴，尤其擅長《履霜》一曲，人稱「范履霜」。
+- **范公堤**：在泰州、興化一帶主持修築海堤，百姓感念其功，將海堰稱為「范公堤」。
+- **龍圖老子**：守邊時羌人畏服，呼他為「龍圖老子」；當時民謠說：「軍中有一韓，西賊聞之心膽寒。軍中有一范，西賊聞之驚破膽。」史載羌族邊民曾為他立生祠，他死後，內羌首領有在其遺體前痛哭三天三夜者。
+- **推俸食士**：《宋史》本傳載他常推其俸祿供養四方游士，以致諸子有時須易衣而出，他卻安之若素；又謂「一時士大夫矯厲尚風節，自仲淹倡之」。
+
+## 著作與論述
+
+范仲淹泛通六經，長於《易》，詩、詞、賦、論、議、書、表、碑、狀、記、奏議兼擅，文章多直抒胸臆、言摯情切。在文論上，他主張「救斯文之弊」，於[[尹師魯河南集序]]中肯定[[柳開]]、[[穆修]]、[[尹洙]]以來力為古文的風氣，並稱[[歐陽修]]「從而大振之，由是天下之文一變而古」，支持以重道、宗唐為宗旨的新古文運動。
+
+散文以[[岳陽樓記]]最著名。此文作於慶曆六年（1046）知鄧州時，應重修岳陽樓的[[滕子京]]之請而寫；當時二人皆仕途失意，文中由景物陰晴引出憂喜之辨，歸結於「先天下之憂而憂，後天下之樂而樂」，成為千古名句。[[桐廬郡嚴先生祠堂記]]、[[靈烏賦]]亦為名篇，後者有「寧鳴而死，不默而生」之語。
+
+詞作以[[漁家傲·秋思]]與[[蘇幕遮·碧雲天]]傳誦最廣。前者寫邊城荒寒與將士勞苦，蒼涼豪放，[[歐陽修]]稱之為「窮塞外之詞」；其以守邊經歷寫邊塞詞，一掃花間詞派柔靡之風，為後來蘇辛詞派先導。詩如[[江上漁者]]，由漁人風波之險寄託對勞動者的同情。
+
+其集有[[丹陽集]]之編，元祐四年[[蘇軾]]曾為之作序；通行彙編為[[范文正公集]]，另有[[范文正奏議]]，收錄[[答手詔條陳十事]]等奏議文字，可見其改革與守邊思想。
+
+## 相關人物
+
+- [[歐陽修]]：同道友人。范仲淹被貶時，[[歐陽修]]移書責備諫官[[高若訥]]坐視不言，因而坐貶；范仲淹曾作狀舉薦[[歐陽修]]充經略掌書記，並在[[尹師魯河南集序]]中高度肯定他振興古文之功；范仲淹死後，神道碑文亦由[[歐陽修]]撰寫。
+- [[蘇軾]]：後輩文人，曾於元祐四年為范仲淹[[丹陽集]]作序。
+- [[晏殊]]：知應天府時邀范仲淹任府學教授，後又推薦他任秘閣校理，是其仕途的重要薦舉者。
+- [[滕宗諒]]：友人，曾與范仲淹協力修築海堤。
+- [[韓琦]]：守邊同僚，與范仲淹並任陝西經略安撫之職，民謠並稱「軍中有一韓」「軍中有一范」。
+- [[呂夷簡]]：政敵。因[[百官圖]]與四論之爭，范仲淹被貶饒州，朋黨之論隨之而起。
+- [[戚同文]]：早年老師，范仲淹在應天府書院從其受學。`,
+sources: [
+{ title: "范仲淹 - 维基百科，自由的百科全书", url: "https://zh.wikipedia.org/zh/%E8%8C%83%E4%BB%B2%E6%B7%B9"},
+{ title: "范仲淹", url: "https://zh.wikipedia.org/wiki/%E8%8C%83%E4%BB%B2%E6%B7%B9"},
+{ title: "新譯范文正公選集(二版)-星僑網路書店_五術書籍_其它_中國傳統", url: "https://www.ncc.com.tw/books/goods.php?id=14545"},
+{ title: "宋史·列傳·卷七十三_全文_原文_翻譯_解釋_意思_心得_中華古詩文古書籍網", url: "https://www.arteducation.com.tw/guwen/bookv_46653FD803893E4F9A6FA24B746755FA.html"}
+]
+},
+{
+id: "yan-shu",
+type: "人物",
+name: "晏殊",
+era: "北宋",
+years: "991–1055",
+aliases: "字同叔、大晏、晏元獻、太平宰相、臨淄公",
+summary: "晏殊是北宋前期政治家與婉約派詞人，十四歲以神童賜同進士出身，官至宰相，獎掖後進甚多。其詞閒雅清婉，存世以《珠玉詞》為代表，與子晏幾道並稱大晏、小晏。",
+body: `## 生平
+
+晏殊字同叔，北宋撫州臨川文港鄉人，今屬江西南昌市進賢縣文港鎮，生於淳化二年（991年）。他自幼聰穎，五歲能作詩，七歲能文，有「神童」之稱。景德年間，江南按撫[[張知白]]將他推薦入京，十四歲與來自各地的考生同在殿中應試，神色自若，援筆立成，獲[[宋真宗]]嘉賞，賜同進士出身，授秘書省正字，留秘閣讀書，後累遷太常寺奉禮郎、光祿寺丞等職，並曾任太子[[趙禎]]的舍人；[[趙禎]]即後來的[[宋仁宗]]。
+
+仁宗朝，晏殊歷任樞密副使、參知政事等要職。期間他曾因反對[[張耆]]升任樞密使、以及在玉清宮怒以朝笏撞折侍從門牙等事遭彈劾，天聖五年（1027年）出知宣州，後改知應天府。在應天府任內，他重視教育、扶持書院，並邀[[范仲淹]]到書院講學，培養人才；《[[宋史]]》稱自五代以來天下學校廢弛，「興學自殊始」。
+
+慶曆二年（1042年），晏殊官拜同中書門下平章事兼樞密使，位同宰相，掌軍政大權，被稱為「太平宰相」。慶曆四年（1044年），他因撰修[[李宸妃]]墓誌等事遭[[孫甫]]、[[蔡襄]]彈劾，貶為工部尚書，出知潁州，後又歷知陳州、許州、永興軍、河南府。至和元年（1054年）六月，他因病回京診治，[[宋仁宗]]留他在京侍經筵，待遇同於宰相。至和二年正月二十八日（1055年2月27日）病逝於東京汴梁，年六十五，贈司空兼侍中，封臨淄公，諡號元獻，世稱晏元獻；[[宋仁宗]]親自在其碑文上篆寫「舊學之碑」四字。
+
+## 逸事
+
+晏殊應神童試時，初試已獲嘉賞，復試考詩、賦、論，他見題後上奏說此賦自己曾經私下習作，請求改試他題。其誠實更受[[宋真宗]]讚賞。宰相[[寇準]]曾說晏殊是外地人，[[宋真宗]]反問：「[[張九齡]]難道不是外地人嗎？」
+
+他性情剛簡，自奉清儉，平居好賢、好燕飲。雖多年身居要位，卻平易近人，唯賢是舉，獎掖後進。傳記資料還提到他篤學惜紙：書簡及公家文牘未嘗棄一紙，皆積累以抄書，紙張不平便手執熨斗熨平；又曾手校《[[世說新語]]》，為當時流傳的善本，家中聚書盈室。
+
+## 著作與論述
+
+晏殊能詩、善詞，文章典麗，書法亦工，而以詞最為突出，有「宰相詞人」之稱。原有文集多已散佚，卷數說法不一，待考；現存以詞集[[珠玉詞]]最著，存詞一百三十餘首，清人又輯有[[晏元獻遺文]]，另編類書[[類要]]，今存殘本，並曾刪次梁陳以下名臣述作編為[[集選]]。
+
+其詞吸收南唐[[花間派]]與[[馮延巳]]典雅流麗的詞風，開創北宋婉約詞風，被稱為「北宋倚聲家之初祖」，在北宋詞壇有承先啟後的地位。他擅長小令，工於造語，多寫會友宴遊、男歡女悅與別緒離情，風格閒雅清婉、和婉明麗、風流蘊藉；歡愉之中又常蘊含對人生無常的深沉悲感。名句如[[浣溪沙]]「無可奈何花落去，似曾相識燕歸來」、[[蝶戀花]]「昨夜西風凋碧樹，獨上高樓，望盡天涯路」、[[清平樂]]「紅箋小字，說盡平生意，鴻雁在雲魚在水，惆悵此情難寄」等，廣為傳誦。《[[宋史]]》評他「文章贍麗，應用不窮。尤工詩，閒雅有情思」。
+
+## 相關人物
+
+- [[歐陽修]]：出自晏殊門下，經其栽培、薦引而得重用；二人並稱「晏歐」。晏殊身後事蹟見[[歐陽修]]所撰《[[侍中晏公神道碑]]》。
+- [[范仲淹]]：出自晏殊門下；晏殊知應天府時曾邀他到書院講學，後亦受其提拔推薦。
+- [[王安石]]：據傳記資料，屬出自晏殊門下、受其獎掖的後進之一。
+- [[晏幾道]]：晏殊第七子，同為北宋重要詞人；父子世稱「大晏」與「小晏」。
+- [[韓琦]]、[[富弼]]、[[孔道輔]]：皆經晏殊栽培或薦引；[[富弼]]為其女婿，後官拜宰相，[[韓琦]]亦歷任三朝宰相。`,
+sources: [
+{ title: "晏殊", url: "https://zh.wikipedia.org/wiki/%E6%99%8F%E6%AE%8A"},
+{ title: "晏殊简介_晏殊生平介绍_诗人-古诗文网", url: "https://www.cuilao.cn/shiren/300.html"},
+{ title: "晏殊｜Poetry Realm", url: "https://chinesepoems.examshore.com/en/author/8801?after=cG9lbToyNTQ4ODA"},
+{ title: "晏殊 - 海棠诗社", url: "https://shi.h7ml.cn/authors/10170"},
+{ title: "晏殊简介,晏殊全部古诗列表-辞海百科-查辞海", url: "https://www.chacihai.com/baike/1184.html"}
+]
+},
+{
+id: "yan-jidao",
+type: "人物",
+name: "晏幾道",
+era: "北宋",
+years: "1038–1110",
+aliases: "字叔原、號小山、小晏、晏叔原",
+summary: "北宋婉約派詞人，晏殊第七子，字叔原，號小山，與父合稱「二晏」。其詞以小令見長，工於言情，濃摯深婉，著有《小山詞》。",
+body: `## 生平
+
+晏幾道，字叔原，號小山，撫州臨川文港沙河（今江西省南昌市進賢縣一帶）人，為北宋婉約派詞人，[[晏殊]]第七子。世稱[[晏殊]]為「大晏」，稱晏幾道為「小晏」，父子合稱「二晏」。
+
+他以父蔭賜進士出身，歷官潁昌府許田鎮監、乾寧軍通判、開封府判官等，仕途並不得意。雖出身相門，卻生性孤傲，不慕勢利，不肯依傍權貴或借父輩門生故吏謀取功名；中晚年家境中落，詞中多感傷情調。
+
+其生卒年諸說不一：夏承燾《[[唐宋詞人年譜]]·二晏年譜》推斷約生於1030年、卒於1106年；涂木水據《[[東南晏氏重修宗譜]]》所載，定為1038年生、1110年卒，此說一度幾成定論，然其後仍有人質疑宗譜的可靠性。本筆記暫採1038–1110年，異說待考。
+
+## 逸事
+
+[[黃庭堅]]在《[[小山詞序]]》中論晏幾道有「四痴」：仕宦連蹇而不肯傍貴人之門；論文自有體，不肯作新進語；費資甚多、家人寒饑而面有孺子之色；人皆負之而不恨，已信人終不疑其欺。後人多以此見其孤高自潔、天真真摯的性情。
+
+據《[[硯北雜誌]]》所載，元祐年間晏幾道以長短句行世，[[蘇軾]]曾因[[黃庭堅]]而欲見之，他卻謝絕道：「今日政事堂中半吾家舊客，亦未暇見也。」其傲視權貴、率性自負，可見一斑。
+
+他好藏書，聚書甚多，遷徙時其妻頗以搬運書籍為苦，他還曾戲作詩自嘲。另據《[[邵氏聞見後錄]]》所載，其名句「夢魂慣得無拘檢，又踏楊花過謝橋」，連理學家程頤聽了也笑稱「鬼語也」。
+
+## 著作與論述
+
+晏幾道的主要著作為詞集《[[小山詞]]》，據載於元祐四年（1089年）整理成書；《[[全宋詞]]》收其詞二百六十餘首，其中長調僅三首，其餘多為小令。他在自序中追憶往昔飲酒過從之人，或已去世，或病不能偶，感慨篇中所記悲歡離合「如幻，如電，如昨夢前塵」，可見其詞以回憶與深情為重要特質。
+
+其詞濃摯深婉，工於言情，語言清麗而感情深摯，多寫愛情生活、離別相思與人生失意，亦有同情歌妓舞女命運之作。詞風承襲其父[[晏殊]]的清麗婉曲，卻更為沉摯悲涼，論者多謂其造詣在父之上。名篇如《[[臨江仙]]》《[[鷓鴣天]]》《[[阮郎歸]]》等歷來傳誦，名句如「落花人獨立，微雨燕雙飛」「舞低楊柳樓心月，歌盡桃花扇底風」，備受讚賞。
+
+《[[雪浪齋日記]]》稱「晏叔原工小詞，不愧六朝宮掖體」；馮煦則並稱「淮海、小山，真古之傷心人也」，謂其淡語皆有味、淺語皆有致，求之兩宋詞人罕有其匹。《[[白雨齋詞話]]》亦謂晏小山工於言情，出[[晏殊]]、[[歐陽修]]之右，措辭婉妙，一時獨步。
+
+## 相關人物
+
+- [[晏殊]]：其父，父子合稱「二晏」，詞風一脈相承而小晏更為沉摯。
+- [[黃庭堅]]：為《[[小山詞]]》作序，論其「四痴」；[[蘇軾]]欲見晏幾道，亦是經由他傳意。
+- [[蘇軾]]：同時代文人，曾欲與晏幾道相見而被婉謝，傳為佳話。
+- [[秦觀]]：後世詞評常以「淮海、小山」並稱，視二人同為傷心詞人。
+- [[歐陽修]]：後世詞評論晏幾道工於言情時，常與[[晏殊]]、[[歐陽修]]相比較。`,
+sources: [
+{ title: "晏几道", url: "https://zh.wikipedia.org/wiki/%E6%99%8F%E5%87%A0%E9%81%93"},
+{ title: "晏几道简介|生平|典故|主要成就_古诗文大全", url: "https://www.dqsx.cn/renwu/10215fs01.html"},
+{ title: "晏幾道 - 教育百科 | 教育雲線上字典", url: "https://pedia.cloud.edu.tw/Entry/WikiContent?title=%E6%99%8F%E5%B9%BE%E9%81%93&search=%E6%99%8F%E5%B9%BE%E9%81%93"},
+{ title: "晏几道鹧鸪天醉拍春衫（晏几道最有名十首词） | 趣玩号", url: "https://www.quwanw.cn/qu/28099.html"},
+{ title: "晏几道的生平简介-晏几道代表作-晏几道诗词全集", url: "https://www.shidianguwen.com/poets/195769.html"}
+]
+},
+{
+id: "song-renzong",
+type: "人物",
+name: "宋仁宗",
+era: "北宋",
+years: "1010–1063",
+aliases: "趙禎、趙受益、受益、明孝皇帝",
+summary: "宋仁宗趙禎為北宋第四位皇帝，1022年至1063年在位，是宋朝在位時間最長的皇帝。其治世被概括為「仁宗盛治」，文化與科技發展顯著，亦曾推行慶曆新政。",
+body: `## 生平
+
+[[宋仁宗]]本名[[趙禎]]，初名受益，1010年5月30日出生，1063年4月30日逝世。他是[[宋真宗]]第六子，也是唯一活到成年的皇子，生母為[[李宸妃]]；因[[宋真宗]]寵妃[[劉氏]]無子，對外曾稱他為[[劉氏]]所生，並由[[楊氏]]親自撫育。1018年，他被立為皇太子，賜名禎。
+
+1022年[[宋真宗]]逝世，[[趙禎]]即位，初由嫡母[[劉太后]]攝政垂簾；1033年[[劉太后]]歸政後，他開始親政。在位期間歷天聖、明道、景祐、寶元、康定、慶曆、皇祐、至和、嘉祐等年號，共約四十一年，為宋朝在位時間最長的皇帝。
+
+其治世中期曾爆發第一次宋夏戰爭，三年交戰後簽訂慶曆和議；[[遼國]]亦趁機以重兵壓境，迫使宋廷增輸歲幣，史稱「重熙增幣」。1043年，[[宋仁宗]]任用參知政事[[范仲淹]]等人開展慶曆新政，企圖遏止土地兼併與「三冗」現象，但因反對勢力龐大，改革旋即中止。
+
+1063年，[[宋仁宗]]在汴梁皇宮駕崩，葬於永昭陵。因其親生兒子早逝，皇位由堂侄[[趙曙]]繼承，即[[宋英宗]]。他廟號「仁宗」，是中國歷史上第一位獲得此廟號的皇帝；初諡「神文聖武明孝皇帝」，後加諡為「體天法道極功全德神文聖武睿哲明孝皇帝」。史家將其在位及親政治理的時期概括為「仁宗盛治」，認為其任內經濟、文化與科學技術均有長足發展。
+
+## 逸事
+
+民間戲曲[[狸貓換太子]]中的太子，即影射幼年的[[趙禎]]。劇情講述[[李宸妃]]產子後遭[[劉德妃]]一方以狸貓調包、真太子歷經磨難，最終由[[包拯]]查明真相；此為後世戲曲傳說，並非正史記載的宮廷事件。該劇又名[[打龍袍]]、[[宋宮秘史]]。
+
+[[宋仁宗]]以恭儉仁恕著稱。曾有官員奏請在被焚的玉清宮遺址擴建皇家園林，他認為繼承先帝園林已十分寬大，不必再擴建。據[[宋史]]記載，他逝世消息傳出後，京師罷市巷哭數日不絕；訃告送至[[遼國]]時，當地百姓亦多哭泣，[[遼道宗]]更感嘆多年未識兵戈，反映其仁厚形象在當時頗具聲望。
+
+晚年史料曾記載他出現失語、神志異常等症狀。後世研究者嘗試以現代醫學解釋，提出腦血管疾病等可能性，但因缺乏現代檢查資料，不能據此確診。
+
+## 著作與論述
+
+[[宋仁宗]]善書法，尤擅飛白書，亦有臨[[蘭亭集序]]碑傳世。所引簡介著錄其有[[御制集]]一百卷，[[全宋詩]]亦錄有其詩。
+
+他重視斯文，進士聞喜宴常賜詩勉勵新進士；亦常於後苑賞花、釣魚時賦詩，命群臣屬和。嘉祐年間，[[梅摯]]出守杭州，他曾賜御制詩寵行，[[梅摯]]遂建「有美堂」，並由[[歐陽修]]作記記述其事。
+
+慶曆四年，他曾出示[[危竿論]]一篇，述居高謹危之意，並表示自己在觀書之暇，會摘取臣僚上言中可施於政治者，分賜講讀官。慶曆元年，他命人繪製前代帝王美惡事跡，名為[[觀文監古圖]]，並親自為之作記，以資鑑戒。
+
+## 相關人物
+
+- [[宋真宗]]：父親，[[宋仁宗]]為其第六子。
+- [[李宸妃]]：生母。
+- [[劉太后]]：嫡母兼養母，1022年至1033年攝政垂簾。
+- [[楊太妃]]：另一位養母，幼年親自撫育他。
+- [[宋英宗]]：繼承人，為其堂侄。
+- [[范仲淹]]：慶曆新政的主要推動者之一，1043年受任參知政事。
+- [[歐陽修]]：仁宗朝文臣，曾為[[梅摯]]所建有美堂作記，記述御詩寵賜之事。
+- [[晏殊]]、[[王安石]]、[[蘇軾]]、[[蘇轍]]、[[曾鞏]]：均於[[宋仁宗]]在位期間入仕或任職朝廷，為其君臣關係中的重要文臣。`,
+sources: [
+{ title: "宋仁宗", url: "https://zh.wikipedia.org/wiki/%E5%AE%8B%E4%BB%81%E5%AE%97"},
+{ title: "Emperor Renzong of Song - Wikipedia", url: "https://en.wikipedia.org/wiki/Zhao_Shouyi"},
+{ title: "庞惊涛：钱锺书笔记中的宋仁宗_腾讯新闻", url: "https://news.qq.com/rain/a/20200513A0AIP900"},
+{ title: "钦定古今图书集成/明伦汇编/皇极典/第238卷 - 维基文库，自由的图书馆", url: "https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E6%98%8E%E5%80%AB%E5%BD%99%E7%B7%A8/%E7%9A%87%E6%A5%B5%E5%85%B8/%E7%AC%AC238%E5%8D%B7"}
+]
+},
+{
+id: "yueyang-lou-ji",
+type: "著作",
+name: "岳陽樓記",
+era: "北宋",
+years: "",
+aliases: "",
+summary: "《岳陽樓記》是范仲淹於北宋慶曆六年（1046）應滕宗諒之請而作的散文，借岳陽樓與洞庭湖景色，抒發不以物喜、不以己悲及先天下之憂而憂、後天下之樂而樂的胸懷。",
+body: `## 作者與成書
+
+《岳陽樓記》為[[范仲淹]]所作，成於[[宋仁宗]]慶曆六年（1046）九月十五日。[[范仲淹]]（989–1052）字希文，諡文正，是北宋政治家與文學家。
+
+慶曆四年春，[[范仲淹]]的同年進士、摯友[[滕宗諒]]（字子京）謫守巴陵郡（今湖南岳陽）。文中稱其翌年已使地方「政通人和，百廢具興」，遂重修洞庭湖畔的岳陽樓，並馳書請[[范仲淹]]作記，隨書附上[[洞庭晚秋圖]]。當時[[范仲淹]]新政未成，已罷參知政事而外調，在鄧州任上據圖寫成此文；因此文中的登樓景象帶有想像成分，並非親登岳陽樓後所記。
+
+此文既肯定[[滕宗諒]]治理岳州、重修樓閣的政績，也婉轉規勉同遭貶謫的友人，不要沉溺於個人得失與悲喜。至於[[滕宗諒]]謫守岳州的確切時序，諸書記載不盡相合，尚待進一步考訂。
+
+## 內容概要
+
+全文融敘事、寫景、抒情與議論於一體，大致可分五段。首段交代[[滕宗諒]]謫守巴陵、重修岳陽樓及請記的緣由；次段總寫巴陵勝狀，指出其景致全在洞庭一湖，湖水「銜遠山，吞長江」，氣象萬千，並由遷客騷人多會於此，轉入覽物之情的差異。
+
+其後以陰晴兩種景象對照：霪雨連月、陰風怒號、濁浪排空時，登樓者容易產生去國懷鄉、憂讒畏譏的悲情；春和景明、波瀾不驚、上下天光一碧萬頃時，則心曠神怡、寵辱皆忘，喜形於色。
+
+末段超越這種隨景物與際遇而變的悲喜，提出「古仁人之心」：
+
+> 不以物喜，不以己悲。居廟堂之高，則憂其民；處江湖之遠，則憂其君。是進亦憂，退亦憂，然則何時而樂耶？其必曰「先天下之憂而憂，後天下之樂而樂」歟！
+
+文章由此把登樓遊覽提升為進退皆憂國憂民的政治倫理，並以「微斯人，吾誰與歸」作結，寄託作者與友人相互期許之意。
+
+## 影響與評價
+
+《岳陽樓記》收入[[范文正公集]]卷七。清康熙年間，[[吳楚材]]、[[吳調侯]]編輯[[古文觀止]]，將此文收入卷九唐宋文，並與[[范仲淹]]的[[桐廬郡嚴先生祠堂記]]並列，使其成為後世研習古文的重要篇章。
+
+此文亦屢被書家書寫傳世；例如明代[[祝允明]]曾以行楷書寫《岳陽樓記》，相關作品今藏國立故宮博物院。近代香港中國語文科將此文列入十二篇指定文言篇章，香港教育局的建議篇章中亦收錄此文，顯示其在文學教育中的持續影響。
+
+岳陽樓與黃鶴樓、滕王閣並稱江南三大名樓，而《岳陽樓記》使岳陽樓的聲名與「先憂後樂」的思想緊密相連，成為中國散文中寫景與言志結合的代表作之一。
+
+## 相關人物與著作
+
+- [[范仲淹]]：作者，在新政受挫、外調鄧州期間寫成此文，藉以自抒懷抱並規勉友人。
+- [[滕宗諒]]：請記者；謫守巴陵期間治理地方、重修岳陽樓，寄書及[[洞庭晚秋圖]]向[[范仲淹]]求記。
+- [[歐陽修]]：慶曆六年亦應[[滕宗諒]]之請，據書與圖為偃虹堤作記，與《岳陽樓記》同年並成，可互相參看。
+- [[宋仁宗]]：此文作於其慶曆年間，正值[[范仲淹]]推行新政受挫、君臣關係與朝政局勢轉折之際。
+- [[范文正公集]]：收錄《岳陽樓記》於卷七，是此文傳世的重要文本依據。
+- [[古文觀止]]：清代選本，收入此文，推動其在後世古文教育中的流傳。`,
+sources: [
+{ title: "岳陽樓記", url: "https://zh-classical.wikipedia.org/wiki/%E5%B2%B3%E9%99%BD%E6%A8%93%E8%A8%98"},
+{ title: "“Record of the Yueyang Tower” in Semi-regular Script - National Palace Museum", url: "https://digitalarchive.npm.gov.tw/opendata/Pub/DetailEng/15386?dep=P&mode=full"},
+{ title: "岳陽樓記 | DSE中文十二篇範文複習", url: "https://12p.zerohtech.com/text.html?id=yueyanglou"},
+{ title: "文言指定篇章岳陽樓記 (學思達) | PDF", url: "https://www.scribd.com/document/571876421/%E6%96%87%E8%A8%80%E6%8C%87%E5%AE%9A%E7%AF%87%E7%AB%A0%E5%B2%B3%E9%99%BD%E6%A8%93%E8%A8%98-%E5%AD%B8%E6%80%9D%E9%81%94"},
+{ title: "並稱 搜尋結果 - 教育百科 | 教育雲線上字典", url: "https://pedia.cloud.edu.tw/Home/list/21?search=%E4%B8%A6%E7%A8%B1"}
+]
+},
+{
+id: "teng-zongliang",
+type: "人物",
+name: "滕宗諒",
+era: "北宋",
+years: "991–1047",
+aliases: "子京、滕子京",
+summary: "北宋官員，字子京，與范仲淹同科進士，歷任地方與邊防職務。因公使錢案貶守巴陵期間重修岳陽樓，並請范仲淹作岳陽樓記而為後世所知。",
+body: `## 生平
+
+滕宗諒（991–1047），字子京，河南洛陽人，北宋官員，少年時為游俠。大中祥符八年（1015）中進士，與[[范仲淹]]同科，初授泰州軍事判官，後遷當塗、邵武知縣；天聖年間曾任大理寺丞，天聖九年（1031）貶知邵武。明道元年（1032）奉調入京任殿中丞，景祐元年（1034）調尚書祠部員外郎、知信州，次年調池州監酒；寶元元年（1038）任江寧府通判，不久徙知湖州，康定元年（1040）官刑部員外郎、直集賢院。
+
+其後他赴西北邊防，先後任涇州、慶州知州。[[范仲淹]]曾薦舉他任慶州知州；到任後處置邊事，諸部屬羌首領千餘人來謁，他以經費犒賞羌族酋長，以求邊境安定。慶曆三年（1043）後，他因在涇州動用公使錢犒賞士卒等事被彈劾，經貶鳳翔、虢州，慶曆四年（1044）春再貶岳州巴陵郡。
+
+在岳州三年間，他整頓政務、興建岳州學宮，並籌款重修岳陽樓，又寫[[與范經略求記書]]給[[范仲淹]]，隨信附[[洞庭秋晚圖]]請其作記，[[范仲淹]]遂寫下[[岳陽樓記]]。慶曆七年（1047）初他調任蘇州，三個月後病逝於蘇州任所。
+
+## 逸事
+
+[[宋史]]評價他：「宗諒尚氣，倜儻自任，好施與，及卒，無餘財。」又稱他所到之州喜建學，尤以湖州最盛。[[王闢之]]在[[澠水燕談錄]]中稱：「滕子京謫守巴陵，治最為天下第一。」
+
+涇州公使錢案是他仕途的轉折：西夏攻宋、定川寨之戰後，他動用公款犒勞將士、祭奠英烈、撫恤遺屬，事後被彈劾用度無度、帳目不明；據記載，他曾銷毀財務紀錄以減少牽連，[[歐陽修]]、[[范仲淹]]亦曾為他解釋，最終未受刑而遭貶官。貶至岳州後，他公告民間債主繳納一定費用後，官府可代為追討欠債，由此籌得一萬緡，用於重修岳陽樓，新樓修成後極為壯麗。
+
+## 著作與論述
+
+他留名後世的文字以[[與范經略求記書]]最著：此信是重修岳陽樓後致[[范仲淹]]的請記之書，直接促成[[岳陽樓記]]的寫作。搜尋證據另提及他有詞作[[臨江仙]]，但具體內容與傳世詩文集情況待考。他並非以文學名家見稱，其聲名主要來自邊防與地方治理的政績，以及與[[岳陽樓記]]的關聯；[[蘇舜欽]]曾稱他「忠義平生事，聲名夷翟聞」。
+
+## 相關人物
+
+- [[范仲淹]]：同科進士與摯友，曾薦舉他任慶州知州，又應其請寫[[岳陽樓記]]；文中「滕子京謫守巴陵郡」即指滕宗諒。
+- [[歐陽修]]：公使錢案中曾與[[范仲淹]]一同為他解釋辯護。
+- [[宋仁宗]]：在位君主，滕宗諒的任用與貶謫皆出於其朝廷。
+- [[蘇舜欽]]：曾以詩稱許他的忠義與聲名。`,
+sources: [
+{ title: "滕宗諒", url: "https://zh.wikipedia.org/wiki/%E6%BB%95%E5%AE%97%E8%AB%92"},
+{ title: "滕宗諒簡介_的詩_生平_介紹_詩詞_中華古詩文古書籍網", url: "https://www.arteducation.com.tw/authorv_f4a75abdb1e0.html"},
+{ title: "Teng Zongliang", url: "https://en.wikipedia.org/wiki/Teng_Zongliang"}
+]
+},
+{
+id: "su-shunqin",
+type: "人物",
+name: "蘇舜欽",
+era: "北宋",
+years: "1008–1048",
+aliases: "子美、滄浪翁、蘇子美",
+summary: "北宋詩人、古文家，字子美，與梅堯臣並稱「蘇梅」，詩風豪邁雄健。因支持慶曆革新捲入進奏院案而被削職，退居蘇州築滄浪亭，晚年復起不久病卒。",
+body: `## 生平
+
+蘇舜欽字子美，開封（今屬河南）人，祖籍梓州銅山（今四川中江），曾祖[[蘇協]]時遷居開封；祖父為[[蘇易簡]]，父親為[[蘇耆]]，母親是[[王旦]]之女，岳父為[[杜衍]]。其生卒年通行作1008–1048年，惟有考證主張生於1009年（大中祥符二年），卒於慶曆八年十二月；[[歐陽修]]所撰墓誌銘稱其享年四十一歲，諸說之間略有出入，待考。
+
+他於[[宋仁宗]]景祐元年登進士，歷任蒙城、長垣縣令，後任大理評事、集賢校理、監進奏院等職。雖官位不高，卻屢次上疏議論朝政，[[歐陽修]]稱他「位雖卑，數上疏論朝廷大事，敢道人之所難言」。他支持以[[范仲淹]]為首的慶曆革新，因而招致守舊派攻訐：御史中丞[[王拱辰]]使其屬官彈劾蘇舜欽在進奏院祭神時以出售廢紙的公錢宴請賓客，他遂以「監守自盜」之罪被削職為民。
+
+罷官後他閒居蘇州，購得廢園修築[[滄浪亭]]，取「滄浪之水清兮，可以濯吾纓；滄浪之水濁兮，可以濯吾足」之意命名，自號滄浪翁，並作[[滄浪亭記]]。其後他一度復起為湖州長史，但不久即於慶曆八年（1048）十二月病卒，年僅四十餘歲。
+
+## 逸事
+
+蘇舜欽為人豪放，嗜酒。相傳他在岳父[[杜衍]]家中時，每晚讀書佐酒，動輒飲一斗。[[杜衍]]派人暗中察看，見他讀[[漢書]]〈張良傳〉，讀到張良遣刺客以大鐵椎擊[[秦始皇]]而誤中副車時，拍案嘆息「可惜不中」，滿飲一大杯；讀到張良感嘆君臣相遇出於天意時，又拍案稱君臣相遇之難，再飲一大杯。[[杜衍]]聞之大笑，說有這樣的下酒物，一斗誠不為多。此事見於後世筆記的轉述，成為「讀書佐酒」的美談，頗能見其率真豪邁的性情。
+
+他在蘇州築[[滄浪亭]]一事亦廣為流傳：[[歐陽修]]應邀作詩題詠，中有「清風明月本無價，可惜只賣四萬錢」之句，使[[滄浪亭]]聲名大振，也成為慶曆士人政治失意後寄情山水的象徵。
+
+## 著作與論述
+
+蘇舜欽年輕時即不顧流俗譏笑，與[[穆修]]一同提倡古文，開始作古文的時間比[[尹洙]]、[[歐陽修]]還早，是北宋古文運動的先驅之一。其散文崇尚[[韓愈]]、[[柳宗元]]，代表作[[滄浪亭記]]借園亭抒寫進退之思，為慶曆古文的名篇。
+
+詩歌方面，他與[[梅堯臣]]齊名，時稱「蘇梅」（亦作「梅蘇」），又與[[歐陽修]]、[[梅堯臣]]並稱「歐、梅、蘇」，被視為宋詩的開創者之一。兩人性格與詩風其實不同：[[梅堯臣]]委婉閑淡，蘇舜欽則粗獷豪邁、感情奔放、筆力雄健，指陳時弊直截痛快、略無隱諱。早期詩作激情澎湃，後期寄情山水之作則轉趨幽獨閑放。代表詩作有[[城南感懷呈永叔]]、[[吾聞]]、[[淮中晚泊犢頭]]、[[夏意]]、[[初晴游滄浪亭]]等。
+
+其詩文集有[[蘇學士文集]]（又名[[蘇學士集]]、[[蘇子美集]]）十六卷，今通行本為[[蘇舜欽集]]。
+
+## 相關人物
+
+- [[歐陽修]]：文友與知交。蘇舜欽有詩[[城南感懷呈永叔]]呈贈之；[[歐陽修]]為[[滄浪亭]]題詩，蘇舜欽卒後又為他撰寫墓誌銘，並推許其文學地位。
+- [[范仲淹]]：慶曆革新的領袖，蘇舜欽是其革新集團的支持者，也因此捲入進奏院案而遭削職。
+- [[宋仁宗]]：蘇舜欽於仁宗朝登第任官，其仕途起落與慶曆新政的推行與挫敗密切相關。
+- [[梅堯臣]]：詩壇齊名者，時稱「蘇梅」，同為宋詩開創期的重要詩人。
+- [[杜衍]]：岳父，「讀書佐酒」的逸事即發生在其家中。
+- [[穆修]]：早年一同提倡古文的同道。
+- [[王拱辰]]：政敵，其屬官彈劾蘇舜欽進奏院宴客之事，導致他被削職。`,
+sources: [
+{ title: "苏舜钦", url: "https://zh.wikipedia.org/wiki/%E8%8B%8F%E8%88%9C%E9%92%A6"},
+{ title: "苏舜钦简介,苏舜钦生平介绍_诗人-古诗文网", url: "https://enruo.com.cn/shiren/183.html"},
+{ title: "蘇舜欽 - 教育百科 | 教育雲線上字典", url: "https://pedia.cloud.edu.tw/Entry/WikiContent?title=%E8%98%87%E8%88%9C%E6%AC%BD"},
+{ title: "NTU Theses and Dissertations Repository: 個性、際遇與命運：論蘇舜欽", url: "https://tdr.lib.ntu.edu.tw/handle/123456789/67825?mode=full"},
+{ title: "苏舜钦_苏舜钦简介_苏舜钦的诗词有哪些_古诗文网", url: "https://www.gsw6.com/shiren/313/index.html"}
+]
+},
+{
+id: "su-xun",
+type: "人物",
+name: "蘇洵",
+era: "北宋",
+years: "1009–1066",
+aliases: "明允、老泉、老蘇",
+summary: "北宋眉山文學家，字明允，為蘇軾、蘇轍之父，父子三人並稱「三蘇」，同列唐宋八大家。其文以政論、史論見長，官位雖低，文名在嘉祐年間大盛。",
+body: `## 生平
+
+蘇洵（1009年5月22日—1066年5月21日），字明允，眉州眉山（今四川眉山）人。父蘇序，母史氏，有兄蘇澹、蘇渙；十九歲娶程氏為妻，程氏知書達禮，能課子讀書。子有蘇景先、[[蘇軾]]、[[蘇轍]]。
+
+蘇洵少時不好讀書，發憤為學甚晚：他自述二十五歲始知讀書，[[歐陽修]]則謂其二十七歲始大發憤，謝絕素所往來的少年，閉戶讀書為文。此後參加進士、茂才異等等考試皆不中，遂悉焚平日所為文章，閉戶苦讀十餘年，通《六經》、百家之說，下筆頃刻可成數千言。
+
+慶歷五年（1045年），蘇洵因舉制策入京，正值慶歷新政失敗、[[范仲淹]]等人多被貶逐，他親見其事，深感失望，制舉又不中，遂益發灰心於仕途，絕筆不為文辭五六年，專究古今治亂成敗。後得知益州張方平賞識。
+
+嘉祐元年（1056年），蘇洵攜[[蘇軾]]、[[蘇轍]]二子赴汴京，帶著張方平的推薦書信拜謁翰林學士[[歐陽修]]，獻上所著文章二十二篇，包括[[權書]]、[[衡論]]等。[[歐陽修]]大為賞識，以為「雖賈誼、劉向不過也」，並上書朝廷推薦，稱其「守道安貧，不營仕進」；士大夫爭相傳閱其文，蘇洵文名因而大盛，京師學者競相模仿蘇氏文章。
+
+此後蘇洵因妻喪回鄉。嘉祐三年（1058年），[[宋仁宗]]召其赴舍人院應試，他推托有病、謝絕應詔。嘉祐五年（1060年），經韓琦推薦，任秘書省校書郎，後為霸州文安縣主簿，並與姚辟同修[[太常因革禮]]一百卷；同年向朝廷呈上二十五篇《進論》，其中包括著名的[[六國論]]。
+
+治平三年（1066年）四月二十五日，蘇洵病逝於京師，年五十八。[[蘇軾]]、[[蘇轍]]扶護靈柩，經淮、江入蜀，次年歸葬眉山，與妻程氏合葬。朝廷追贈光祿寺丞，後贈太子太師。
+
+## 逸事
+
+蘇洵屢試不第後焚燒舊作、閉戶讀書，是其生平最為人稱道的轉折：由少時不喜學，到「大究六經百家之說」，再以布衣之身憑文章名動京師，位不過縣主簿、級不過八品，成就主要不在政事而在文章。
+
+他曾修編族譜，自稱初唐相國蘇味道之後，但自己亦承認蘇味道後人與其高祖之間世系不可考證；後世學者柳立言認為，其編訂族譜意在不問親疏、團結蘇姓人士，以虛構始祖聯宗，時人已有不以為然者。
+
+關於「老泉」之號，傳統說法謂因家有老人泉、梅堯臣為之作詩，故自號老泉，世人亦因[[蘇軾]]稱大蘇、[[蘇轍]]稱小蘇，而稱蘇洵為老蘇；然亦有說法指蘇洵號「老泉」乃誤傳，「蘇老泉」實指[[蘇軾]]，此事待考。
+
+## 著作與論述
+
+蘇洵著有[[嘉祐集]]，通行本卷數有十五卷、二十卷等不同記載；另有[[諡法]]三卷，並參與編修[[太常因革禮]]一百卷。代表性政論、史論有[[權書]]、[[衡論]]、[[機策]]等。
+
+其文以論兵、論政見長，主張「有為而作」，作文目的在「言當世之要」，以古人成敗之迹「施之於今」。[[六國論]]開篇即言：「六國破滅，非兵不利，戰不善，弊在賂秦。賂秦而力虧，破滅之道也。」結尾又警戒宋廷不可重蹈六國覆轍。[[曾鞏]]稱其文能避實擊虛、善用奇兵；蘇洵亦強調速決戰、突擊取勝等戰略。
+
+文風方面，[[歐陽修]]稱其「博辯宏偉」，「縱橫上下，出入馳驟，必造於深微而後止」；[[曾鞏]]評其「指事析理，引物托喻」，「煩能不亂，肆能不流」。蘇洵自評其文兼得「詩人之優柔，騷人之清深，孟、韓之溫淳，遷、固之雄剛，孫、吳之簡切」。其散文論點鮮明、語言鋒利，古朴簡勁而善用妙喻，如[[仲兄字文甫說]]以風水相激喻自然成文；抒情散文雖少，亦有[[送石昌言使北引]]等佳作。詩作不多，擅五言古詩，質樸蒼勁，成就遠遜於散文。
+
+傳世的[[辨奸論]]後來被認為所指之「姦」即[[王安石]]，因而在新法、舊法之爭中廣為流傳；但蘇洵卒於[[王安石]]施行新法之前，且該文是否盡出蘇洵之手亦有疑問，宜存疑看待。
+
+在譜學上，蘇洵創立「蘇氏譜例」：以五世為表、平列世序，在人名下注仕宦、行迹、配偶、死葬、享年，詳近而略遠，主張睦族、恤族、化俗；與[[歐陽修]]所創譜例並稱「歐蘇譜例」，影響後世修譜甚深。
+
+## 相關人物
+
+- [[蘇軾]]：長子，與父及弟並稱「三蘇」。蘇洵晚年文名大盛後，二子亦隨之入京，次年同登進士，父子同列唐宋八大家，為該群體中唯一的父子三人組合。
+- [[蘇轍]]：幼子，同為「三蘇」之一，蘇洵卒後與兄[[蘇軾]]扶喪歸蜀。
+- [[歐陽修]]：賞識並推舉者。嘉祐元年受蘇洵獻文，上其二十二篇於朝，又作《薦布衣蘇洵狀》及墓志銘，稱其文「博辯宏偉」。
+- [[曾鞏]]：評論者，作《蘇明允哀詞》，評其文「指事析理，引物托喻」。
+- [[范仲淹]]：蘇洵慶歷五年入京時親見慶歷新政失敗、[[范仲淹]]等人被貶，深受觸動而灰心仕途。
+- [[宋仁宗]]：嘉祐三年曾召蘇洵赴舍人院應試，蘇洵推病謝絕；蘇洵亦曾上書言政。
+- [[王安石]]：傳[[辨奸論]]所指之「姦」為[[王安石]]，然蘇洵卒於新法施行前，該文作者亦有疑，待考。`,
+sources: [
+{ title: "苏洵", url: "https://zh.wikipedia.org/wiki/%E8%8B%8F%E6%B4%B5"},
+{ title: "丁编传记 第四十章苏洵苏轼苏辙_中国通史（第七卷）_白寿彝_元元阅读网", url: "https://www.readcn.cn/zhongguotongshidiqijuan/56767.html"},
+{ title: "苏洵简介,苏洵生平介绍_诗人-古诗文网", url: "https://enruo.com.cn/shiren/422.html"},
+{ title: "蘇洵 - 維基大典", url: "https://zh-classical.wikipedia.org/wiki/%E8%98%87%E6%B4%B5"},
+{ title: "蘇洵", url: "https://zh.wikipedia.org/wiki/蘇洵"}
+]
+},
+{
+id: "xin-tang-shu",
+type: "著作",
+name: "新唐書",
+era: "北宋",
+years: "",
+aliases: "",
+summary: "《新唐書》是北宋歐陽修、宋祁等奉宋仁宗之命重修的紀傳體唐代史，嘉祐五年（1060）成書，共二百二十五卷，為二十四史之一。",
+body: `## 作者與成書
+
+《新唐書》是北宋官修的紀傳體斷代史，由[[歐陽修]]、[[宋祁]]等合撰，署「歐陽修、宋祁撰」，為[[二十四史]]之一。五代時期已編有《唐書》，即後來所稱的[[舊唐書]]；[[宋仁宗]]認為該書「紀次無法，詳略失中，文采不明，事實零落」，遂於慶曆四年（1044）下詔重修，至和元年（1054）又催促速上所修《唐書》。前後參與其事者有[[宋敏求]]、[[范鎮]]、[[歐陽修]]、[[宋祁]]、[[呂夏卿]]、[[梅堯臣]]等人。
+
+全書前後修了十七年。慶曆四年起，[[宋祁]]主持編纂列傳，歷時十餘年，嘉祐三年（1058）交齊列傳稿；至和元年起，[[歐陽修]]接續編修本紀、志、表，本紀及志、表的序，以及《選舉志》《儀衛志》等多出其手。志與表則分別由[[范鎮]]、[[呂夏卿]]負責編寫。嘉祐五年（1060）六月全書告成，由[[曾公亮]]進呈。
+
+草稿初成呈[[宋仁宗]]審閱時，仁宗發現書出於二人之手，體例與文采不盡相同，命[[歐陽修]]刪改修飾為一體。[[歐陽修]]卻拒絕修改，說：「宋公於我為前輩，且人所見不同，豈可悉如已意？」最後僅校閱一遍，一無所易。因此本書雖在[[歐陽修]]主持下完成，仍保留了記事與風格體例不盡統一的痕跡。
+
+## 內容概要
+
+《新唐書》共二百二十五卷，包括本紀十卷、志五十卷、表十五卷、列傳一百五十卷，記載自唐高祖[[李淵]]至唐哀帝[[李柷]]近三百年、約二百九十年的唐代歷史。
+
+與[[舊唐書]]相比，本書刪減舊史本紀約十分之七，並重新排列傳記次序，強調對忠奸順逆的褒貶；新增《卓行》《奸臣》《叛臣》《逆臣》等類傳，增添不少晚唐人物列傳，也保存了一些[[舊唐書]]未載的史料。所增列傳多取材於本人的章奏或後人的追述，碑志石刻以及各種雜史、筆記、小說都被採輯編入；編纂時並審慎選擇唐人文獻，刪除其中的讖緯怪誕內容。
+
+本書對志、表尤其重視。新增以往史書所沒有的《儀衛志》《選舉志》《兵志》，其中《兵志》附以馬政；《天文志》《曆志》篇幅超過[[舊唐書]]三倍，新志還載有文武百官俸祿制度，以及屯田、邊鎮、和糴等舊志所無的內容。本書又恢復立表，設《宰相表》《方鎮表》《宗室世系表》《宰相世系表》。這些志、表系統整理了唐代科舉、兵制等典章制度的演變，也便於北宋總結唐代制度以供參考。
+
+## 影響與評價
+
+《新唐書》修成之後，[[舊唐書]]一度不再流傳，足見其在當時取代舊史的地位。主要作者[[歐陽修]]、[[宋祁]]皆為北宋文宗，參與者亦多名家，故本書以文采精煉、語言清新質樸見稱。清代學者[[王鳴盛]]在[[十七史商榷]]中評道：「新書最佳者志、表，列傳次之，本紀最下」，肯定其志、表成就。
+
+另一方面，後世批評亦不少。[[舊唐書]]較多保存唐代原始文獻面貌，《新唐書》則語多刪節：舊書本紀近三十萬字，新書僅剩九萬字，文字雖精，卻失去許多珍貴史料。[[直齋書錄解題]]稱其「凡廢傳六十一，增傳三百三十一、志三、表四」，又批評它「拾取小說私記，則皆附著無棄」，徒繁無補；大量採用筆記、小說，也形成不少錯誤。後人因而有「著意文字而忽略考證」之議，並指出其正統思想尤為強烈。
+
+## 相關人物與著作
+
+- [[歐陽修]]：主要作者之一，主持後期編修，負責本紀、志、表，並為志、表作序。
+- [[宋祁]]：主要作者之一，前期主持修纂，負責列傳部分。
+- [[宋仁宗]]：下詔重修唐史的皇帝，書成後曾命[[歐陽修]]統一體例。
+- [[范鎮]]、[[呂夏卿]]、[[宋敏求]]、[[梅堯臣]]：先後參與編纂，其中[[范鎮]]、[[呂夏卿]]分別負責志與表。
+- [[舊唐書]]：五代時期所編的原《唐書》，為本書重修與刪改的對象，兩書常被並讀互校。`,
+sources: [
+{ title: "白话新唐书_欧阳修_全文阅读_全本下载_大玄古籍", url: "https://daxuanprint.github.io/text/lszj/1267.html"},
+{ title: "新唐書_作者:宋·歐陽修、宋祁 等撰,繁体字版原文全文在線閱讀簡介-東里書齋", url: "https://www.donglishuzhai.net/books/87.html"},
+{ title: "新唐书 - 维基百科，自由的百科全书", url: "https://zh.wikipedia.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8"},
+{ title: "新唐書:《新唐書》是北宋時期宋祁、歐陽修、范鎮、呂夏卿等合撰的一部記載唐 -百科知識中文網", url: "https://www.jendow.com.tw/wiki/%E6%96%B0%E5%94%90%E6%9B%B8"}
+]
+},
+{
+id: "xin-wu-dai-shi",
+type: "著作",
+name: "新五代史",
+era: "北宋",
+years: "",
+aliases: "五代史記、新五代史記、五代史",
+summary: "北宋歐陽修私撰的五代十國正史，原名《五代史記》，全書七十四卷，記載後梁開平元年（907）至後周顯德七年（960）的歷史。此書是二十四史中唐代以後唯一私修正史，以春秋筆法褒貶與「嗚呼」史論著稱。",
+body: `## 作者與成書
+
+《新五代史》由北宋[[歐陽修]]（1007–1072）私撰，原名[[五代史記]]，後世為區別於[[薛居正]]等官修的[[舊五代史]]，改稱《新五代史》，亦作[[新五代史記]]，簡稱[[五代史]]。
+
+景祐元年（1034），[[歐陽修]]與[[尹洙]]同任館閣校勘，參與預修[[崇文總目]]、撰寫[[十國志]]，並曾打算合撰五代史；其後因史觀不同而作罷，[[尹洙]]另撰二卷的[[五代春秋]]。約自景祐三年（1036）前後，[[歐陽修]]開始獨自撰寫本書，至[[宋仁宗]]皇祐五年（1053）基本完成，前後約十八年。因屬私撰，成書後藏於家中，[[歐陽修]]去世後家人才上呈朝廷，熙寧年間刊行；現有證據對刊行確切年份有1072年與1073年兩說，待考。
+
+[[歐陽修]]認為「史者國家之典法也」，史書應記載「君臣善惡，與其百事之廢置」，以「垂勸戒，示後世」。他不滿[[舊五代史]]有「繁猥失實」之處，故重編此書，並採用[[五代會要]]、[[五代史補]]、[[五代史闕文]]、[[九國志]]等[[舊五代史]]未見材料，補強多篇人物傳記。
+
+## 內容概要
+
+全書七十四卷，分為本紀十二卷、列傳四十五卷、考三卷、世家及年譜十一卷、四夷附錄三卷，記載907年至960年間後梁、後唐、後晉、後漢、後周五代及十國的歷史。
+
+列傳多採類傳體例，包括家人傳、五代諸臣傳、死節傳、死事傳、一行傳、唐六臣傳、義兒傳、伶官傳、宦者傳與雜傳等，以類比方式凸顯人物身分與品行；其中死節傳僅三人、死事傳十一人，唐六臣傳所載則是唐末助朱溫篡唐者，名稱與實際行徑形成諷刺。[[歐陽修]]認為五代典章制度一無可取，故刪去舊史的「志」，改設司天考、職方考。世家部分載吳、南唐、前蜀、後蜀、南漢、楚、吳越、閩、南平、北漢十國，並附十國世家年譜；其初稿源自與[[尹洙]]合撰的[[十國志]]刪改而成。四夷附錄則相當於[[舊五代史]]的外國列傳。
+
+本書仿效[[孔子]]編撰[[春秋]]的義例，講究春秋筆法，為尊者諱、寓褒貶於敘事，並強調君臣倫理。史論常以「嗚呼」二字發端，藉五代篡弑相尋、政權更迭頻繁的局面抒發感慨與警戒。
+
+## 影響與評價
+
+《新五代史》是二十四史中唐代以後唯一私修正史。金章宗泰和七年（1207）明令將此書立於學官，其後大行於世，[[舊五代史]]反而漸趨湮沒。[[歐陽修]]的學生[[徐無黨]]曾為本書作注，多闡述其微言大意；後世亦有[[吳縝]][[五代史記纂誤]]等考訂之作。
+
+此書的優點在於體例整飭、義例鮮明，並補入若干新材料；缺點則是刪繁就簡時連帶刪去不少具體史料，尤其對舊史「志」部大加繁削，故史料價值一般認為略遜[[舊五代史]]。[[顧炎武]]、[[錢大昕]]等學者批評[[歐陽修]]重議論而輕史實考訂，[[章學誠]]更譏稱此書「只是一部弔祭哀挽之集，如何可稱史才？」現代有中華書局點校本及修訂本，2004年亦出版英譯本。
+
+## 相關人物與著作
+
+- [[歐陽修]]：本書作者，以私撰方式完成此部正史。
+- [[尹洙]]：曾與[[歐陽修]]共事並擬合撰五代史，因史觀不同作罷，另撰[[五代春秋]]。
+- [[徐無黨]]：[[歐陽修]]的學生，為本書作注。
+- [[薛居正]]與[[舊五代史]]：官修五代史，是本書改稱「新五代史」以資區別的對象，也是其重要史料基礎與比較對象。
+- [[新唐書]]：[[歐陽修]]完成本書、回朝任職後主持編修的另一部正史。
+- [[宋仁宗]]：本書基本成書於其皇祐年間，但屬私撰，並非朝廷委託的官修史書。`,
+sources: [
+{ title: "新五代史", url: "https://zh.wikipedia.org/wiki/%E6%96%B0%E4%BA%94%E4%BB%A3%E5%8F%B2"},
+{ title: "Google Books", url: "https://www.google.com.tw/books/edition/_/OzKd2-jc9nIC?hl=zh-TW&sa=X&ved=2ahUKEwjv27KuhJCYAxXMgmoFHeE_BnoQ7_IDegQIChAF"},
+{ title: "新五代史-- 聞分館君", url: "https://ask.bunkankun.org/KR2/KR2a/KR2a0030"},
+{ title: "Historical Records of the Five Dynasties", url: "https://en.wikipedia.org/wiki/Historical_Records_of_the_Five_Dynasties"}
+]
+}
+
+];
+
+var RELATIONS = [
+{ from: "蘇軾", to: "蘇軾文集", kind: "著作", desc: "蘇軾散文等作品的文集，是其傳世著作之一。"},
+{ from: "蘇軾", to: "蘇軾詩集", kind: "著作", desc: "蘇軾詩作的集子，其詩以寫景詩和理趣詩最為膾炙人口。"},
+{ from: "蘇軾", to: "東坡樂府", kind: "著作", desc: "蘇軾的詞集，其詞以詩入詞，首開豪放一派。"},
+{ from: "蘇軾", to: "東坡志林", kind: "著作", desc: "蘇軾的筆記性著作，收入其全集之中。"},
+{ from: "蘇軾", to: "赤壁賦", kind: "著作", desc: "貶謫黃州期間借題發揮所寫的前後赤壁賦，是他最知名的賦作。"},
+{ from: "蘇軾", to: "寒食帖", kind: "著作", desc: "蘇軾書法代表作，列為其著名作品之一。"},
+{ from: "蘇軾", to: "蘇洵", kind: "父子", desc: "蘇洵是蘇軾之父，父子與蘇轍並稱三蘇，同列唐宋八大家。"},
+{ from: "蘇軾", to: "蘇轍", kind: "兄弟", desc: "蘇轍是蘇軾之弟，兩人同年中進士，烏臺詩案時蘇轍為兄求情而遭貶。"},
+{ from: "蘇軾", to: "歐陽修", kind: "考官與提攜者", desc: "歐陽修任主試官時賞識蘇軾的刑賞忠厚之至論，是其成名的重要提攜者。"},
+{ from: "蘇軾", to: "王安石", kind: "政見對立者", desc: "蘇軾反對王安石變法中操之過急的政策，但烏臺詩案時王安石亦曾出面營救。"},
+{ from: "蘇軾", to: "黃庭堅", kind: "文壇同道", desc: "蘇軾之詩與黃庭堅並稱蘇黃，黃庭堅亦因烏臺詩案受罰。"},
+{ from: "蘇軾", to: "惟簡", kind: "友人", desc: "成都大慈寺寶月大師惟簡與蘇軾相識四十年，是其往來最久的僧侶友人。"},
+{ from: "黃庭堅", to: "豫章黃先生文集", kind: "著作", desc: "黃庭堅詩文總集，後世所傳《黃庭堅全集》即以此為基礎整理。"},
+{ from: "黃庭堅", to: "山谷琴趣外篇", kind: "著作", desc: "其詞集，今通稱《山谷詞》，有馬興榮、祝振玉校注本。"},
+{ from: "黃庭堅", to: "神宗實錄", kind: "著作", desc: "元祐年間任神宗實錄檢討官時主持編寫，後成新黨指其修史「多誣」之由。"},
+{ from: "黃庭堅", to: "諸上座帖", kind: "著作", desc: "草書代表作之一，縱橫奇倔、收放自如，為其書名所寄。"},
+{ from: "黃庭堅", to: "松風閣詩帖", kind: "著作", desc: "行書代表作，與《李白憶舊遊詩帖》《花氣詩帖》同為其書法名跡。"},
+{ from: "黃庭堅", to: "發願文", kind: "著作", desc: "四十歲所作，發願素食、戒酒戒色，見其篤信佛教之志。"},
+{ from: "黃庭堅", to: "蘇軾", kind: "師生", desc: "黃庭堅習藝於蘇軾，為蘇門四學士之一，詩與蘇軾並稱「蘇黃」，晚年仍自稱東坡門弟子。"},
+{ from: "黃庭堅", to: "秦觀", kind: "同門", desc: "與黃庭堅同為蘇門四學士，同習藝於蘇軾門下。"},
+{ from: "黃庭堅", to: "張耒", kind: "同門", desc: "與黃庭堅同為蘇門四學士，同習藝於蘇軾門下。"},
+{ from: "黃庭堅", to: "晁補之", kind: "同門", desc: "與黃庭堅同為蘇門四學士，同習藝於蘇軾門下。"},
+{ from: "黃庭堅", to: "李常", kind: "舅甥", desc: "李常為黃庭堅之舅，黃庭堅父逝後隨其游學淮南受教。"},
+{ from: "黃庭堅", to: "米芾", kind: "書壇同儕", desc: "與黃庭堅、蘇軾、蔡襄並稱宋四家，同為北宋書法大家。"},
+{ from: "黃庭堅", to: "蔡襄", kind: "書壇同儕", desc: "與黃庭堅、蘇軾、米芾並稱宋四家，同為北宋書法大家。"},
+{ from: "黃庭堅", to: "蔡卞", kind: "政敵", desc: "新黨人物，指黃庭堅修《神宗實錄》「多誣」，主導將其貶謫黔州。"},
+{ from: "黃庭堅", to: "任淵", kind: "弟子與注者", desc: "黃庭堅弟子，著《山谷詩集注》二十卷，為黃詩重要注本。"},
+{ from: "秦觀", to: "淮海集", kind: "著作", desc: "詩文總集，現存最早為南宋乾道高郵軍刻本四十九卷（前集四十卷、後集六卷、長短句三卷），為歷代主流刊本。"},
+{ from: "秦觀", to: "淮海居士長短句", kind: "著作", desc: "詞集三卷，又稱淮海詞、淮海長短句，收鵲橋仙等婉約詞作，為其文學成就最高的部分。"},
+{ from: "秦觀", to: "法帖通解", kind: "著作", desc: "書論著作，顯示其書法與法帖方面的學養。"},
+{ from: "秦觀", to: "蠶書", kind: "著作", desc: "中國現存最早的完整蠶桑著作。"},
+{ from: "秦觀", to: "淮海閒居集", kind: "著作", desc: "生前早年自編的集子，後併入淮海集前集。"},
+{ from: "秦觀", to: "蘇軾", kind: "師生", desc: "秦觀為蘇軾門人，1078年在徐州謁見並作黃樓賦受其稱許，後因蘇門關係屢遭貶謫。"},
+{ from: "秦觀", to: "黃庭堅", kind: "同門", desc: "二人與張耒、晁補之同在史館任職，並稱蘇門四學士。"},
+{ from: "秦觀", to: "張耒", kind: "同門", desc: "與秦觀、黃庭堅、晁補之並稱蘇門四學士。"},
+{ from: "秦觀", to: "晁補之", kind: "同門", desc: "與秦觀、黃庭堅、張耒並稱蘇門四學士。"},
+{ from: "秦觀", to: "王安石", kind: "賞識者", desc: "經蘇軾舉薦讀秦觀詩文後手不釋卷，讚其詩清新似鮑謝。"},
+{ from: "東坡志林", to: "蘇軾", kind: "作者", desc: ""},
+{ from: "東坡志林", to: "陳振孫", kind: "著錄者", desc: "陳振孫《書錄解題》著錄東坡《手澤》三卷，並指出即俗本大全集中的《志林》。"},
+{ from: "東坡志林", to: "仇池筆記", kind: "相關著作", desc: "《仇池筆記》與《東坡志林》同為蘇軾筆記，兩書內容多有重疊，可互參。"},
+{ from: "東坡志林", to: "王松齡", kind: "編者", desc: "王松齡點校的《東坡志林》《仇池筆記》合刊本為現代通行整理本之一。"},
+{ from: "東坡志林", to: "趙開美", kind: "刊刻者", desc: "明萬曆趙開美刻五卷本是《東坡志林》常見的底本來源。"},
+{ from: "王安石", to: "臨川先生文集", kind: "著作", desc: "王安石詩文總集，今存一百卷，另有《臨川集拾遺》等輯佚本。"},
+{ from: "王安石", to: "三經新義", kind: "著作", desc: "熙寧年間官定經學注本，包括《詩義》《書義》《周禮義》，為荊公新學的代表著作。"},
+{ from: "王安石", to: "上仁宗皇帝言事書", kind: "著作", desc: "嘉祐三年（1058）所上萬言書，系統提出改革主張，為日後熙寧變法的思想綱領。"},
+{ from: "王安石", to: "周官新義", kind: "著作", desc: "《三經新義》中《周禮義》的傳世本，闡發以《周禮》治國的理想。"},
+{ from: "王安石", to: "唐百家詩選", kind: "著作", desc: "王安石編選的唐代詩歌選集，反映其早期唐詩觀。"},
+{ from: "王安石", to: "蘇軾", kind: "政敵", desc: "蘇軾反對熙寧新法而與王安石政爭，文學上同為一代大家，後世流傳「三難蘇學士」故事以喻二人君子之交。"},
+{ from: "曾鞏", to: "元豐類稿", kind: "著作", desc: "詩文集五十卷，為其主要傳世文集。"},
+{ from: "曾鞏", to: "續元豐類稿", kind: "著作", desc: "詩文集四十卷，續編其文稿。"},
+{ from: "曾鞏", to: "外集", kind: "著作", desc: "文集外編，與《元豐類稿》等並傳。"},
+{ from: "曾鞏", to: "隆平集", kind: "著作", desc: "三十卷，史學著作。"},
+{ from: "曾鞏", to: "墨池記", kind: "著作", desc: "代表性散文名篇，記事而寓議論。"},
+{ from: "曾鞏", to: "戰國策目錄序", kind: "著作", desc: "為校訂《戰國策》所作目錄序，體現其史學與變法觀點，歷來備受推崇。"},
+{ from: "曾鞏", to: "蘇軾", kind: "同年進士", desc: "嘉祐二年（1057年）與蘇軾同榜進士及第，省試時歐陽修曾誤認蘇軾試卷為曾鞏所作，蘇軾亦高度稱讚其文章。"},
+{ from: "曾鞏", to: "秦觀", kind: "師生", desc: "秦觀為曾鞏的學生，曾認為老師不擅作詩，參與後世關於曾鞏詩才的爭論。"},
+{ from: "曾鞏", to: "王安石", kind: "友人", desc: "約於慶曆年間相識並終生交好，王安石推崇其文學與為人，曾鞏則對新法持保留態度並曾致書勸諫。"},
+{ from: "曾鞏", to: "歐陽修", kind: "師生", desc: "二十歲上書獻《時務策》受歐陽修賞識而成為其學生，落榜時歐陽修作《送曾鞏秀才序》送行，世稱「歐曾」。" },
+{ from: "蘇軾文集", to: "蘇軾", kind: "作者", desc: "" },
+{ from: "蘇軾文集", to: "東坡志林", kind: "同作者著作", desc: "同為蘇軾著作，《儒藏》本《蘇軾文集》校點時曾取《東坡志林》參校。" },
+{ from: "蘇軾文集", to: "茅維", kind: "編者", desc: "茅維於明萬曆三十四年首次將全部蘇文單獨輯集，分類合編為七十五卷。" },
+{ from: "蘇軾文集", to: "孔凡禮", kind: "點校者", desc: "孔凡禮點校1986年中華書局本，並修訂《儒藏》精華編本。" },
+{ from: "蘇轍", to: "欒城集", kind: "著作", desc: "詩文總集，含《後集》《三集》，共八十四卷。" },
+{ from: "蘇轍", to: "欒城應詔集", kind: "著作", desc: "應詔所作奏議等文的結集。" },
+{ from: "蘇轍", to: "詩集傳", kind: "著作", desc: "《詩經》注解著作，卷數有二十卷、二十六卷兩說。" },
+{ from: "蘇轍", to: "春秋集解", kind: "著作", desc: "《春秋》注解，十二卷。" },
+{ from: "蘇轍", to: "古史", kind: "著作", desc: "史學著作，六十卷。" },
+{ from: "蘇轍", to: "龍川略志", kind: "著作", desc: "筆記，十卷；另有《龍川別志》。" },
+{ from: "蘇轍", to: "老子解", kind: "著作", desc: "《老子》注解，二卷。" },
+{ from: "蘇轍", to: "論語拾遺", kind: "著作", desc: "《論語》相關論著；另有《孟子解》。" },
+{ from: "蘇轍", to: "蘇軾", kind: "兄弟", desc: "蘇轍為蘇軾之弟，兄弟同登進士，烏台詩案中蘇轍曾上書願以官職為兄贖罪。" },
+{ from: "蘇轍", to: "王安石", kind: "政敵", desc: "蘇轍批評王安石新法、反對青苗法，與之議論不合而外放河南府。" },
+{ from: "蘇轍", to: "曾鞏", kind: "同列唐宋八大家", desc: "蘇轍與曾鞏同為唐宋八大家之列的北宋古文家。" },
+{ from: "蘇轍", to: "蘇洵", kind: "父子", desc: "蘇轍為蘇洵與程氏的次子，早年曾留京侍父。" },
+{ from: "蘇轍", to: "歐陽修", kind: "座主", desc: "歐陽修為嘉祐二年蘇轍與蘇軾同榜進士時的主考官。" },
+{ from: "蘇轍", to: "司馬光", kind: "舉薦者", desc: "司馬光在制科考試中力舉蘇轍，元祐年間當國時又召其還朝。" },
+{ from: "歐陽修", to: "新唐書", kind: "著作", desc: "與宋祁合修的唐代正史，列入二十四史。" },
+{ from: "歐陽修", to: "新五代史", kind: "著作", desc: "獨撰的五代史，原名《五代史記》，法嚴詞約，創〈死節傳〉表彰節義。" },
+{ from: "歐陽修", to: "居士集", kind: "著作", desc: "歐陽修自編的詩文集，共五十卷。" },
+{ from: "歐陽修", to: "歐陽文忠公集", kind: "著作", desc: "南宋周必大所編歐陽修全集，成為後世各版本祖本。" },
+{ from: "歐陽修", to: "六一詩話", kind: "著作", desc: "晚年筆記，以詩人軼事及詩歌評論為主，為詩話體先聲。" },
+{ from: "歐陽修", to: "歸田錄", kind: "著作", desc: "晚年筆記，記載知名士大夫的軼事傳聞。" },
+{ from: "歐陽修", to: "集古錄", kind: "著作", desc: "搜集周、漢以降金石遺文並加以考訂，為金石學開山之作。" },
+{ from: "歐陽修", to: "洛陽牡丹記", kind: "著作", desc: "論述牡丹品種、培植與洛陽賞花盛況，是現存最早專記花卉的花譜。" },
+{ from: "歐陽修", to: "蘇軾", kind: "師生", desc: "歐陽修賞識蘇洵之子蘇軾，預言其必顯於世；蘇軾後高度評價歐陽修的文章。" },
+{ from: "歐陽修", to: "蘇轍", kind: "師生", desc: "歐陽修賞識蘇洵之子蘇轍，與其兄蘇軾同為他獎掖提攜的後進。" },
+{ from: "歐陽修", to: "曾鞏", kind: "師生", desc: "曾鞏為歐陽修所賞識並加提攜的後進，後成為聞人。" },
+{ from: "歐陽修", to: "王安石", kind: "前輩與政見相左者", desc: "王安石早年受歐陽修賞識，後來兩人改革主張相異，歐陽修論青苗法而為王安石所詆。" },
+{ from: "范仲淹", to: "范文正公集", kind: "著作", desc: "後人彙編的文集，含文集、別集、尺牘與奏議等；另有丹陽集之編，蘇軾曾為之作序。" },
+{ from: "范仲淹", to: "岳陽樓記", kind: "著作", desc: "慶曆六年應滕子京之請而作，以「先天下之憂而憂，後天下之樂而樂」垂名千古。" },
+{ from: "范仲淹", to: "漁家傲·秋思", kind: "著作", desc: "邊塞詞名篇，寫邊城荒寒與將士勞苦，歐陽修稱之為「窮塞外之詞」。" },
+{ from: "范仲淹", to: "蘇幕遮·碧雲天", kind: "著作", desc: "著名詞作，與漁家傲同為歷代傳誦的范詞代表。" },
+{ from: "范仲淹", to: "答手詔條陳十事", kind: "著作", desc: "慶曆三年任參知政事時提出的十項改革方案，為其改革主張的綱領。" },
+{ from: "范仲淹", to: "靈烏賦", kind: "著作", desc: "抒情小賦，中有「寧鳴而死，不默而生」之語。" },
+{ from: "范仲淹", to: "歐陽修", kind: "同道友人", desc: "歐陽修因聲援被貶的范仲淹而坐貶，范仲淹曾舉薦歐陽修並肯定其古文之功，死後神道碑文亦由歐陽修撰寫。" },
+{ from: "范仲淹", to: "蘇軾", kind: "作序者", desc: "元祐四年，蘇軾為范仲淹的丹陽集作序。" },
+{ from: "范仲淹", to: "晏殊", kind: "薦舉者", desc: "晏殊邀范仲淹任應天府學教授，後又推薦他任秘閣校理。" },
+{ from: "范仲淹", to: "滕宗諒", kind: "友人", desc: "滕宗諒與范仲淹協力修築通州、泰州、楚州、海州周邊海堤。" },
+{ from: "范仲淹", to: "韓琦", kind: "同僚", desc: "韓琦與范仲淹並任陝西經略安撫之職，共同守禦西北邊陲。" },
+{ from: "范仲淹", to: "呂夷簡", kind: "政敵", desc: "范仲淹因百官圖與四論觸怒宰相呂夷簡，被貶知饒州，朋黨之論由此興起。" },
+{ from: "范仲淹", to: "戚同文", kind: "老師", desc: "范仲淹在睢陽應天府書院拜大儒戚同文為師。" },
+{ from: "晏殊", to: "珠玉詞", kind: "著作", desc: "晏殊詞集，一卷傳世，存詞一百三十餘首，以小令為主，風格閒雅清婉。" },
+{ from: "晏殊", to: "晏元獻遺文", kind: "著作", desc: "清人輯錄的晏殊遺文，收其散佚文集之殘存詩文。" },
+{ from: "晏殊", to: "類要", kind: "著作", desc: "晏殊所編類書，今存殘本。" },
+{ from: "晏殊", to: "集選", kind: "著作", desc: "刪次梁陳以下名臣述作而成，一百卷。" },
+{ from: "晏殊", to: "歐陽修", kind: "師生／薦引者", desc: "歐陽修出自晏殊門下，經其栽培薦引而得重用，二人並稱「晏歐」，歐陽修並為晏殊撰神道碑。" },
+{ from: "晏殊", to: "范仲淹", kind: "師生／薦引者", desc: "范仲淹出自晏殊門下，晏殊知應天府時曾邀他到書院講學，並提拔推薦他。" },
+{ from: "晏殊", to: "王安石", kind: "師生／薦引者", desc: "據傳記資料，王安石屬出自晏殊門下、受其獎掖的後進之一。" },
+{ from: "晏殊", to: "晏幾道", kind: "父子", desc: "晏幾道為晏殊第七子，父子同為北宋詞人，世稱大晏與小晏。" },
+{ from: "晏殊", to: "富弼", kind: "翁婿", desc: "富弼為晏殊女婿，經其舉薦，後官拜宰相。" },
+{ from: "晏幾道", to: "小山詞", kind: "著作", desc: "晏幾道的詞集，據載元祐四年（1089年）整理成書；《全宋詞》收其詞二百六十餘首，多為小令，以回憶、深情與感傷見長。" },
+{ from: "晏幾道", to: "晏殊", kind: "父子", desc: "晏幾道為晏殊第七子，父子合稱「二晏」，詞風相承而小晏更為沉摯。" },
+{ from: "晏幾道", to: "黃庭堅", kind: "評論者", desc: "黃庭堅為《小山詞》作序，論晏幾道有「四痴」；蘇軾欲見晏幾道亦經由他傳意。" },
+{ from: "晏幾道", to: "蘇軾", kind: "同時代文人", desc: "元祐年間蘇軾曾因黃庭堅欲見晏幾道，晏幾道以「政事堂中半吾家舊客」為辭婉謝。" },
+{ from: "晏幾道", to: "秦觀", kind: "詞風並稱", desc: "馮煦並稱「淮海、小山，真古之傷心人也」，將秦觀與晏幾道同列為兩宋罕匹的言情詞人。" },
+{ from: "晏幾道", to: "歐陽修", kind: "詞風比較", desc: "《白雨齋詞話》謂晏小山工於言情，出晏殊、歐陽修之右，後世論詞常以三人相較。" },
+{ from: "宋仁宗", to: "御制集", kind: "著作", desc: "一百卷；所引簡介著錄此集，《全宋詩》亦錄有宋仁宗詩作。" },
+{ from: "宋仁宗", to: "危竿論", kind: "著作", desc: "慶曆四年出示講讀官，述居高謹危之意。" },
+{ from: "宋仁宗", to: "范仲淹", kind: "君臣", desc: "慶曆三年宋仁宗任用參知政事范仲淹等人推行慶曆新政。" },
+{ from: "宋仁宗", to: "歐陽修", kind: "君臣", desc: "歐陽修為仁宗朝文臣，曾為梅摯所建有美堂作記，記述宋仁宗賜御詩之事。" },
+{ from: "宋仁宗", to: "晏殊", kind: "君臣", desc: "晏殊於宋仁宗在位期間任職朝廷，為其重要文臣。" },
+{ from: "宋仁宗", to: "王安石", kind: "君臣", desc: "王安石於宋仁宗在位期間入仕為官。" },
+{ from: "宋仁宗", to: "蘇軾", kind: "君臣", desc: "蘇軾於宋仁宗晚年在位期間入仕為官。" },
+{ from: "宋仁宗", to: "蘇轍", kind: "君臣", desc: "蘇轍於宋仁宗晚年在位期間入仕為官。" },
+{ from: "宋仁宗", to: "曾鞏", kind: "君臣", desc: "曾鞏於宋仁宗在位期間入仕為官。" },
+{ from: "岳陽樓記", to: "范仲淹", kind: "作者", desc: "" },
+{ from: "岳陽樓記", to: "滕宗諒", kind: "請記者", desc: "滕宗諒謫守巴陵時重修岳陽樓，馳書並附洞庭晚秋圖，請范仲淹作記。" },
+{ from: "岳陽樓記", to: "歐陽修", kind: "並記作者", desc: "歐陽修於慶曆六年同應滕宗諒之請為偃虹堤作記，與本記同年並成。" },
+{ from: "岳陽樓記", to: "宋仁宗", kind: "在位君主", desc: "本記成於宋仁宗慶曆六年，當時范仲淹新政未成，已罷參知政事而外調。" },
+{ from: "岳陽樓記", to: "范文正公集", kind: "收錄文集", desc: "岳陽樓記收入范文正公集卷七。" },
+{ from: "岳陽樓記", to: "古文觀止", kind: "選本", desc: "清代古文觀止將岳陽樓記收入卷九唐宋文，促進其流傳與教學。" },
+{ from: "滕宗諒", to: "與范經略求記書", kind: "著作", desc: "重修岳陽樓後致范仲淹請作記之書信，隨信附洞庭秋晚圖，促成岳陽樓記問世。" },
+{ from: "滕宗諒", to: "范仲淹", kind: "同年友人", desc: "大中祥符八年同科進士，范仲淹曾薦舉他任慶州知州，並應其請作岳陽樓記。" },
+{ from: "滕宗諒", to: "岳陽樓記", kind: "請記人", desc: "他謫守巴陵時重修岳陽樓，寫信請范仲淹作記，文中所記滕子京即他本人。" },
+{ from: "滕宗諒", to: "歐陽修", kind: "同僚", desc: "涇州公使錢案中，歐陽修曾與范仲淹一同為他解釋辯護。" },
+{ from: "滕宗諒", to: "宋仁宗", kind: "君臣", desc: "他在宋仁宗朝任官、守邊，後因公使錢案被貶至巴陵郡。" },
+{ from: "蘇舜欽", to: "蘇學士文集", kind: "著作", desc: "詩文集十六卷，又名《蘇學士集》《蘇子美集》，今通行本稱《蘇舜欽集》。" },
+{ from: "蘇舜欽", to: "滄浪亭記", kind: "著作", desc: "散文代表作，記蘇州滄浪亭的修築與退居之思，為慶曆古文名篇。" },
+{ from: "蘇舜欽", to: "城南感懷呈永叔", kind: "著作", desc: "代表詩作，呈贈歐陽修，寫感懷時事之情。" },
+{ from: "蘇舜欽", to: "淮中晚泊犢頭", kind: "著作", desc: "代表詩作之一，寫晚泊淮中的景致與心境。" },
+{ from: "蘇舜欽", to: "夏意", kind: "著作", desc: "寫夏日幽居閑適的名篇，屬其後期閑放詩風。" },
+{ from: "蘇舜欽", to: "歐陽修", kind: "友人", desc: "文友知交，歐陽修為滄浪亭題詩，並為蘇舜欽撰寫墓誌銘。" },
+{ from: "蘇舜欽", to: "范仲淹", kind: "政治盟友", desc: "蘇舜欽支持范仲淹主導的慶曆革新，因而捲入進奏院案被削職。" },
+{ from: "蘇舜欽", to: "宋仁宗", kind: "君臣", desc: "蘇舜欽於仁宗景祐元年登進士並任官，仕途隨慶曆新政起落。" },
+{ from: "蘇舜欽", to: "梅堯臣", kind: "詩友", desc: "兩人詩名並稱「蘇梅」，同為宋詩開創期的重要詩人。" },
+{ from: "蘇舜欽", to: "杜衍", kind: "翁婿", desc: "杜衍為蘇舜欽岳父，「讀書佐酒」逸事即傳自其家中。" },
+{ from: "蘇舜欽", to: "穆修", kind: "文友", desc: "早年一同提倡古文，是北宋古文運動的先驅同道。" },
+{ from: "蘇舜欽", to: "王拱辰", kind: "政敵", desc: "王拱辰使其屬官彈劾進奏院宴客之事，致蘇舜欽削職為民。" },
+{ from: "蘇洵", to: "嘉祐集", kind: "著作", desc: "蘇洵文集，通行本卷數有十五卷、二十卷等不同記載，收其政論、史論與書信等文。" },
+{ from: "蘇洵", to: "權書", kind: "著作", desc: "政論著作，其中論六國破滅之篇即著名的《六國論》。" },
+{ from: "蘇洵", to: "衡論", kind: "著作", desc: "與《權書》等二十二篇同獻歐陽修，使蘇洵文名大盛的代表作之一。" },
+{ from: "蘇洵", to: "太常因革禮", kind: "著作", desc: "與姚辟同修的一百卷禮書，編建隆以來禮制，書成不久蘇洵即卒。" },
+{ from: "蘇洵", to: "諡法", kind: "著作", desc: "三卷，與文集並傳於世。" },
+{ from: "蘇洵", to: "蘇軾", kind: "父子", desc: "蘇軾為蘇洵長子，父子與蘇轍並稱「三蘇」，同列唐宋八大家。" },
+{ from: "蘇洵", to: "蘇轍", kind: "父子", desc: "蘇轍為蘇洵幼子，嘉祐元年隨父兄入京，蘇洵卒後與兄扶喪歸蜀。" },
+{ from: "蘇洵", to: "歐陽修", kind: "推舉者", desc: "歐陽修賞識蘇洵獻上的二十二篇文章，上書推薦並為其作墓志銘。" },
+{ from: "蘇洵", to: "曾鞏", kind: "評論者", desc: "曾鞏作《蘇明允哀詞》，評蘇洵之文「指事析理，引物托喻」。" },
+{ from: "蘇洵", to: "范仲淹", kind: "時政關聯", desc: "蘇洵慶歷五年入京，親見慶歷新政失敗、范仲淹等人被貶而深感失望。" },
+{ from: "蘇洵", to: "宋仁宗", kind: "君臣", desc: "嘉祐三年宋仁宗召蘇洵赴舍人院應試，蘇洵推病謝絕。" },
+{ from: "蘇洵", to: "王安石", kind: "辨奸論所指（傳說）", desc: "傳《辨奸論》所指之「姦」為王安石，然蘇洵卒於新法施行前，該文作者亦有疑。" },
+{ from: "新唐書", to: "歐陽修、宋祁", kind: "作者", desc: "" },
+{ from: "新唐書", to: "歐陽修", kind: "作者", desc: "與宋祁等合撰《新唐書》，主持後期編修並負責本紀、志、表。" },
+{ from: "新唐書", to: "宋仁宗", kind: "敕修者", desc: "認為舊《唐書》紀次無法、詳略失中，於慶曆四年下詔重修，嘉祐五年書成進呈。" },
+{ from: "新唐書", to: "宋祁", kind: "作者", desc: "與歐陽修等合撰《新唐書》，前期主持修纂並負責列傳部分。" },
+{ from: "新唐書", to: "舊唐書", kind: "重修對象", desc: "《新唐書》為重修五代所編《唐書》而作，該書後稱《舊唐書》，兩書常並讀互校。" },
+{ from: "新五代史", to: "歐陽修", kind: "作者", desc: "" },
+{ from: "新五代史", to: "新唐書", kind: "同作者著作", desc: "兩書皆為歐陽修的史學著作；他完成本書後回朝主持編修新唐書。" },
+{ from: "新五代史", to: "宋仁宗", kind: "成書時期君主", desc: "本書於宋仁宗皇祐五年（1053）基本成書，但屬私撰，未即上呈朝廷。" }
+];
+
+var noteByName = {};
+NOTES.forEach(function (n) { noteByName[n.name] = n;});
+var noteByAlias = {};
+NOTES.forEach(function (n) {
+if (!n.aliases || n.aliases === "無") return;
+n.aliases.split("、").forEach(function (a) {
+var key = a.replace(/（[^）]*）/g, "").replace(/^(一字|字|晚號|號|諡號|諡)/, "").trim();
+if (!key || noteByName[key]) return;
+if (noteByAlias[key] && noteByAlias[key] !== n) noteByAlias[key] = null;
+else if (!(key in noteByAlias)) noteByAlias[key] = n;
+});
+});
+
+function esc(s) {
+return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function noteLink(name) {
+var n = noteByName[name] || noteByAlias[name];
+if (n) return '<a class="wiki" href="#/note/' + n.id + '">' + esc(name) + "</a>";
+return esc(name);
+}
+function inline(text) {
+var out = esc(text);
+out = out.replace(/\[\[([^\]]+)\]\]/g, function (m, name) { return noteLink(name);});
+out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+return out;
+}
+function renderMarkdown(md) {
+var lines = md.split("\n");
+var html = "";
+var inList = false;
+function closeList() { if (inList) { html += "</ul>"; inList = false;}}
+lines.forEach(function (line) {
+var t = line.replace(/\s+$/, "");
+if (/^##\s+/.test(t)) {
+closeList();
+html += "<h3>" + inline(t.replace(/^##\s+/, "")) + "</h3>";
+} else if (/^>\s+/.test(t)) {
+closeList();
+html += "<blockquote>" + inline(t.replace(/^>\s+/, "")) + "</blockquote>";
+} else if (/^-\s+/.test(t)) {
+if (!inList) { html += "<ul>"; inList = true;}
+html += "<li>" + inline(t.replace(/^-\s+/, "")) + "</li>";
+} else if (t.trim() === "") {
+closeList();
+} else {
+closeList();
+html += "<p>" + inline(t) + "</p>";
+}
+});
+closeList();
+return html;
+}
+function relCountFor(name) {
+var c = 0;
+RELATIONS.forEach(function (r) { if (r.from === name || r.to === name) c++;});
+return c;
+}
+function nameHtml(name) {
+var n = noteByName[name];
+if (n) return '<a class="rel-name" href="#/note/' + n.id + '">' + esc(name) + "</a>";
+return '<span class="rel-name">' + esc(name) + "</span>";
+}
+function relItemHtml(r, perspective) {
+var other = perspective === "out"? r.to: r.from;
+var dirLabel = perspective === "out"? "連向": "來自";
+return '<div class="rel-item"><div class="rel-head"><span class="rel-kind">' + esc(r.kind) + "</span>" +
+'<span style="font-size:.8rem;color:var(--ink-faint)">' + dirLabel + "</span>" + nameHtml(other) +
+"</div>" + (r.desc? "<p>" + esc(r.desc) + "</p>": "") + "</div>";
+}
+
+/* ---------- list view ---------- */
+var currentFilter = "all";
+var searchInput = document.getElementById("searchInput");
+function renderList() {
+var q = searchInput.value.trim();
+var list = NOTES.filter(function (n) {
+if (currentFilter!== "all" && n.type!== currentFilter) return false;
+if (!q) return true;
+var hay = n.name + " " + n.aliases + " " + n.summary + " " + n.era + " " + n.body;
+return hay.indexOf(q)!== -1;
+});
+var box = document.getElementById("noteList");
+box.innerHTML = list.map(function (n) {
+return '<a class="note-card" href="#/note/' + n.id + '">' +
+'<div class="row1"><h2>' + esc(n.name) + '</h2>' +
+'<span class="tag ' + (n.type === "人物"? "person": "work") + '">' + esc(n.type) + "</span>" +
+'<span class="years">' + esc(n.era) + (n.years? "・" + esc(n.years): "") + "</span></div>" +
+'<div class="aliases">' + esc(n.aliases) + "</div>" +
+'<p class="summary">' + esc(n.summary) + "</p>" +
+'<div class="relcount">關係連結 ' + relCountFor(n.name) + " 條</div></a>";
+}).join("");
+document.getElementById("listEmpty").classList.toggle("hidden", list.length > 0);
+document.getElementById("listCount").textContent =
+"共 " + list.length + " 則筆記" + (q? "（搜尋「" + q + "」）": "") + "・最後更新 " + UPDATED;
+}
+searchInput.addEventListener("input", renderList);
+document.querySelectorAll(".filters button").forEach(function (b) {
+b.addEventListener("click", function () {
+currentFilter = b.getAttribute("data-filter");
+document.querySelectorAll(".filters button").forEach(function (x) {
+x.setAttribute("aria-pressed", x === b? "true": "false");
+});
+renderList();
+});
+});
+
+/* ---------- entry view ---------- */
+function renderEntry(id) {
+var n = null;
+NOTES.forEach(function (x) { if (x.id === id) n = x;});
+var box = document.getElementById("entryContent");
+if (!n) {
+box.innerHTML = '<div class="empty" style="margin-top:20px">找不到這則筆記。<a href="#/">回列表</a></div>';
+return;
+}
+var out = RELATIONS.filter(function (r) { return r.from === n.name;});
+var inc = RELATIONS.filter(function (r) { return r.to === n.name;});
+var sources = n.sources.map(function (s) {
+return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + "</a></li>";
+}).join("");
+box.innerHTML =
+'<article><div class="entry-head"><div class="row1">' +
+'<span class="tag ' + (n.type === "人物"? "person": "work") + '">' + esc(n.type) + "</span>" +
+'<span class="era">' + esc(n.era) + '</span><span class="years">' + esc(n.years) + "</span></div>" +
+"<h2>" + esc(n.name) + "</h2>" +
+'<div class="aliases">' + esc(n.aliases) + "</div>" +
+'<p class="lead">' + esc(n.summary) + "</p></div>" +
+'<div class="md-body">' + renderMarkdown(n.body) + "</div>" +
+'<div class="relbox"><h3>關係</h3>' +
+(out.length? out.map(function (r) { return relItemHtml(r, "out");}).join(""): '<div class="rel-none">沒有連出的關係。</div>') +
+"<h3>被提及</h3>" +
+(inc.length? inc.map(function (r) { return relItemHtml(r, "in");}).join(""): '<div class="rel-none">尚無其他筆記連向此條目。</div>') +
+"</div>" +
+'<div class="sources"><h3>參考來源</h3><ul>' + sources + "</ul></div>" +
+'<div class="entry-actions"><button type="button" class="btn" id="dlBtn">' +
+'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>' +
+"下載本則.md</button></div></article>";
+var btn = document.getElementById("dlBtn");
+btn.addEventListener("click", function () { downloadMd(n);});
+}
+function downloadMd(n) {
+var md = "# " + n.name + "\n\n" +
+"- 類型：" + n.type + "\n- 時代：" + n.era + "\n- 生卒：" + n.years + "\n- 別名：" + n.aliases + "\n\n" +
+n.summary + "\n\n" + n.body + "\n\n## 參考來源\n\n" +
+n.sources.map(function (s) { return "- [" + s.title + "](" + s.url + ")";}).join("\n") + "\n";
+var blob = new Blob([md], { type: "text/markdown;charset=utf-8"});
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = n.name + ".md";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url);}, 2000);
+}
+
+/* ---------- relations view ---------- */
+var relSearch = document.getElementById("relSearchInput");
+function renderRelations() {
+var q = relSearch.value.trim();
+var list = RELATIONS.filter(function (r) {
+if (!q) return true;
+return (r.from + r.to + r.kind + r.desc).indexOf(q)!== -1;
+});
+document.getElementById("relSummary").textContent =
+"全部 " + RELATIONS.length + " 條關係" + (q? "，符合「" + q + "」的有 " + list.length + " 條": "") +
+"。名稱可點選者為已建檔筆記。";
+document.getElementById("relTable").innerHTML = list.map(function (r) {
+return '<div class="rel-row"><div class="rel-head">' + nameHtml(r.from) +
+'<span class="arrow">→</span><span class="rel-kind">' + esc(r.kind) + '</span><span class="arrow">→</span>' +
+nameHtml(r.to) + "</div>" + (r.desc? "<p>" + esc(r.desc) + "</p>": "") + "</div>";
+}).join("");
+document.getElementById("relEmpty").classList.toggle("hidden", list.length > 0);
+}
+relSearch.addEventListener("input", renderRelations);
+
+/* ---------- graph view (canvas) ----------
+   Scalability design:
+   1. Neighbor graph by default (BFS 1-2 layers from a focus node);
+      the full graph is opt-in.
+   2. Filters by node type and relation category prune before layout.
+   3. Labels are graded by importance: filed notes first, then degree
+      (in+out relation count) descending, persons before works on ties.
+      Zoomed out only the top slice is labelled; zooming in reveals
+      more, and hovered/selected/focus labels are always drawn.
+      A greedy collision pass additionally drops labels that would
+      overlap a more important one.
+   4. Rendering is a single <canvas>: pan/zoom redraws are O(visible
+      nodes+edges) with off-screen culling, no per-node DOM. Layout
+      uses a spatial grid for repulsion instead of all-pairs, and is
+      cached per (mode, focus, depth, filters) so revisits are free.
+*/
+var graphState = {
+mode: "neighbor", focus: null, depth: 1, type: "all", kindCat: "all",
+selected: null, hover: null,
+scale: 1, tx: 0, ty: 0, fitScale: 1,
+nodes: [], edges: [], nodeByName: {}, layoutKey: "", inited: false,
+degree: {}, nodeType: {}, adjacency: {}, raf: 0
+};
+
+function graphKindCategory(kind) {
+if (/著作|選本|收錄文集|作者|編者|點校|刊刻|作序|著錄|請記|並記/.test(kind)) return "work";
+if (/師生|同門|老師|座主|弟子|考官|薦引|舉薦|推舉|賞識/.test(kind)) return "teacher";
+if (/父子|兄弟|舅甥|翁婿|夫妻|母子|祖孫/.test(kind)) return "family";
+if (/君臣|政敵|政治|政見|在位|時政|辨奸/.test(kind)) return "politics";
+if (/友人|同僚|同道|文友|詩友|同年|同儕|並稱|比較|同時代|評論|同列/.test(kind)) return "social";
+return "other";
+}
+
+function graphInitData() {
+if (graphState.inited) return;
+graphState.inited = true;
+var workVote = {}, personVote = {};
+function vote(map, name, w) { map[name] = (map[name] || 0) + w; }
+RELATIONS.forEach(function (r) {
+graphState.degree[r.from] = (graphState.degree[r.from] || 0) + 1;
+graphState.degree[r.to] = (graphState.degree[r.to] || 0) + 1;
+(graphState.adjacency[r.from] = graphState.adjacency[r.from] || []).push(r.to);
+(graphState.adjacency[r.to] = graphState.adjacency[r.to] || []).push(r.from);
+if (/著作|選本|收錄文集/.test(r.kind)) { vote(workVote, r.to, 3); vote(personVote, r.from, 1); }
+else if (/作者|編者|點校|刊刻|著錄|請記|並記/.test(r.kind)) { vote(workVote, r.from, 3); vote(personVote, r.to, 2); }
+else { vote(personVote, r.from, 1); vote(personVote, r.to, 1); }
+});
+Object.keys(graphState.degree).forEach(function (name) {
+var note = noteByName[name];
+graphState.nodeType[name] = note ? note.type
+: ((workVote[name] || 0) > (personVote[name] || 0) ? "著作" : "人物");
+});
+if (!graphState.focus || !graphState.degree[graphState.focus]) {
+graphState.focus = NOTES.slice().sort(function (a, b) {
+return (graphState.degree[b.name] || 0) - (graphState.degree[a.name] || 0);
+})[0].name;
+}
+pickerSyncInput();
+}
+
+/* ---------- searchable center picker ----------
+   No query: only the 15 most-connected filed notes (hubs), so the
+   list stays short however large the notebook grows. Typing searches
+   every node by name or alias, grouped 人物／著作／未建檔； unbuilt
+   names appear only while searching. Picking an entry recenters the
+   neighbor graph; clicking a node and choosing 以此為中心 still works. */
+var pickerState = { open: false, query: "", highlight: 0, flat: [] };
+
+function pickerNormalize(s) {
+return String(s).replace(/[《》〈〉「」『』\s·・]/g, "").trim();
+}
+function pickerAliases(name) {
+var note = noteByName[name];
+if (!note || !note.aliases || note.aliases === "無") return [];
+return note.aliases.split("、").map(function (a) { return a.trim(); }).filter(Boolean);
+}
+function pickerKind(name) {
+var note = noteByName[name];
+return note ? note.type : "未建檔";
+}
+function pickerAllNames() {
+var seen = {}, names = [];
+NOTES.forEach(function (n) { if (!seen[n.name]) { seen[n.name] = true; names.push(n.name); } });
+Object.keys(graphState.degree).forEach(function (name) {
+if (!seen[name]) { seen[name] = true; names.push(name); }
+});
+return names;
+}
+/* degree desc, filed before unbuilt, 人物 before 著作 before 未建檔， name */
+function pickerImportance(a, b) {
+var dd = (graphState.degree[b] || 0) - (graphState.degree[a] || 0);
+if (dd) return dd;
+var fa = noteByName[a] ? 0 : 1, fb = noteByName[b] ? 0 : 1;
+if (fa !== fb) return fa - fb;
+var order = { "人物": 0, "著作": 1, "未建檔": 2 };
+var kd = order[pickerKind(a)] - order[pickerKind(b)];
+if (kd) return kd;
+return a.localeCompare(b, "zh-Hant");
+}
+function pickerGroups() {
+var kinds = ["人物", "著作", "未建檔"];
+var needle = pickerNormalize(pickerState.query);
+if (!needle) {
+var hubs = NOTES.map(function (n) { return n.name; })
+.sort(pickerImportance).slice(0, 15);
+return kinds.map(function (kind) {
+var inKind = hubs.filter(function (name) { return pickerKind(name) === kind; });
+return { kind: kind, names: inKind, total: inKind.length };
+}).filter(function (g) { return g.names.length > 0; });
+}
+function rank(name) {
+var names = [name].concat(pickerAliases(name)).map(pickerNormalize);
+if (names.some(function (n) { return n === needle; })) return 0;
+if (names.some(function (n) { return n.indexOf(needle) === 0; })) return 1;
+return 2;
+}
+var matches = pickerAllNames().filter(function (name) {
+return [name].concat(pickerAliases(name)).some(function (n) {
+return pickerNormalize(n).indexOf(needle) !== -1;
+});
+});
+return kinds.map(function (kind) {
+var inKind = matches.filter(function (name) { return pickerKind(name) === kind; })
+.sort(function (a, b) { return rank(a) - rank(b) || pickerImportance(a, b); });
+/* cap each group so a one-character query cannot flood the panel */
+return { kind: kind, names: inKind.slice(0, 20), total: inKind.length };
+}).filter(function (g) { return g.total > 0; });
+}
+function pickerCurrentLabel() {
+var name = graphState.focus;
+if (!name) return "";
+return name + "（" + pickerKind(name) + "・連結 " + (graphState.degree[name] || 0) + "）";
+}
+function pickerSyncInput() {
+var input = document.getElementById("graphFocusSearch");
+if (!input) return;
+input.disabled = graphState.mode !== "neighbor";
+if (input.disabled && pickerState.open) pickerClose(false);
+if (!pickerState.open) {
+input.value = pickerCurrentLabel();
+input.readOnly = true;
+input.setAttribute("aria-expanded", "false");
+input.removeAttribute("aria-activedescendant");
+}
+}
+function pickerRender() {
+var panel = document.getElementById("graphFocusPanel");
+var input = document.getElementById("graphFocusSearch");
+var clear = document.getElementById("graphFocusClear");
+var scrollTop = panel.scrollTop;
+var searching = pickerNormalize(pickerState.query).length > 0;
+var groups = pickerGroups();
+pickerState.flat = [];
+groups.forEach(function (g) { pickerState.flat = pickerState.flat.concat(g.names); });
+if (pickerState.highlight >= pickerState.flat.length) {
+pickerState.highlight = Math.max(0, pickerState.flat.length - 1);
+}
+var total = groups.reduce(function (sum, g) { return sum + g.total; }, 0);
+var head = (graphState.focus ? "目前中心：" + pickerCurrentLabel() + "・" : "") +
+(searching
+? "找到 " + total + " 個符合「" + pickerState.query.trim() + "」的節點"
+: "連結數最高的前 15 個樞紐（未建檔名稱請打字搜尋）");
+var html = '<p class="picker-head">' + esc(head) + "</p>";
+if (!pickerState.flat.length) {
+html += '<p class="picker-empty">沒有符合「' + esc(pickerState.query.trim()) +
+"」的人物、著作或未建檔名稱。換個字再試。</p>";
+} else {
+html += '<div id="graphFocusOptions" role="listbox" aria-label="中心節點選項">';
+var index = 0;
+groups.forEach(function (g) {
+html += '<p class="picker-group-head">' + esc(g.kind) + "（" + g.total + "）" +
+(g.total > g.names.length
+? "・先顯示 " + g.names.length + " 個，輸入更多字縮小範圍" : "") + "</p>";
+g.names.forEach(function (name) {
+var i = index++;
+var aliases = pickerAliases(name).slice(0, 3).join("、");
+html += '<button type="button" tabindex="-1" role="option" id="graphFocusOption-' + i +
+'" data-picker-index="' + i + '" data-picker-name="' + esc(name) +
+'" aria-selected="' + (name === graphState.focus ? "true" : "false") +
+'" class="picker-option' + (i === pickerState.highlight ? " active" : "") + '">' +
+'<span class="po-name">' + esc(name) + "</span>" +
+(aliases ? '<span class="po-aliases">' + esc(aliases) + "</span>" : "") +
+'<span class="po-degree">連結 ' + (graphState.degree[name] || 0) +
+(name === graphState.focus ? "・目前中心" : "") + "</span></button>";
+});
+});
+html += "</div>";
+}
+panel.innerHTML = html;
+panel.classList.toggle("hidden", !pickerState.open);
+panel.scrollTop = scrollTop;
+clear.classList.toggle("hidden", !(pickerState.open && pickerState.query));
+input.setAttribute("aria-expanded", pickerState.open ? "true" : "false");
+if (pickerState.open && pickerState.flat.length) {
+input.setAttribute("aria-activedescendant", "graphFocusOption-" + pickerState.highlight);
+} else {
+input.removeAttribute("aria-activedescendant");
+}
+}
+function pickerSetHighlight(i, scroll) {
+if (!pickerState.flat.length) return;
+pickerState.highlight = (i + pickerState.flat.length) % pickerState.flat.length;
+var panel = document.getElementById("graphFocusPanel");
+panel.querySelectorAll(".picker-option").forEach(function (el) {
+el.classList.toggle("active",
++el.getAttribute("data-picker-index") === pickerState.highlight);
+});
+document.getElementById("graphFocusSearch")
+.setAttribute("aria-activedescendant", "graphFocusOption-" + pickerState.highlight);
+if (scroll) {
+var active = document.getElementById("graphFocusOption-" + pickerState.highlight);
+if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest" });
+}
+}
+function pickerOpen() {
+if (graphState.mode !== "neighbor") return;
+pickerState.open = true;
+pickerState.query = "";
+pickerState.highlight = 0;
+var input = document.getElementById("graphFocusSearch");
+input.readOnly = false;
+input.value = "";
+pickerRender();
+document.getElementById("graphFocusPanel").scrollTop = 0;
+}
+function pickerClose() {
+pickerState.open = false;
+pickerState.query = "";
+document.getElementById("graphFocusPanel").classList.add("hidden");
+document.getElementById("graphFocusClear").classList.add("hidden");
+pickerSyncInput();
+}
+function pickerChoose(name) {
+pickerClose();
+document.getElementById("graphFocusSearch").blur();
+graphSetFocus(name);
+}
+
+/* Importance order for label grading: filed first, degree desc,
+   person before work on ties, then name for determinism. */
+function graphImportance(a, b) {
+var fa = noteByName[a] ? 0 : 1, fb = noteByName[b] ? 0 : 1;
+if (fa !== fb) return fa - fb;
+var dd = (graphState.degree[b] || 0) - (graphState.degree[a] || 0);
+if (dd) return dd;
+var ta = graphState.nodeType[a] === "人物" ? 0 : 1;
+var tb = graphState.nodeType[b] === "人物" ? 0 : 1;
+if (ta !== tb) return ta - tb;
+return a < b ? -1 : (a > b ? 1 : 0);
+}
+
+function graphBuildSubgraph() {
+var keep = {}, dist = {};
+if (graphState.mode === "full") {
+Object.keys(graphState.degree).forEach(function (n) { keep[n] = true; dist[n] = 0; });
+} else {
+var queue = [graphState.focus];
+keep[graphState.focus] = true; dist[graphState.focus] = 0;
+while (queue.length) {
+var cur = queue.shift();
+if (dist[cur] >= graphState.depth) continue;
+(graphState.adjacency[cur] || []).forEach(function (nb) {
+if (!keep[nb]) { keep[nb] = true; dist[nb] = dist[cur] + 1; queue.push(nb); }
+});
+}
+}
+/* type filter (focus node always kept so the graph never empties) */
+if (graphState.type !== "all") {
+Object.keys(keep).forEach(function (n) {
+if (n !== graphState.focus && graphState.nodeType[n] !== graphState.type) delete keep[n];
+});
+}
+var edges = RELATIONS.filter(function (r) {
+return keep[r.from] && keep[r.to] &&
+(graphState.kindCat === "all" || graphKindCategory(r.kind) === graphState.kindCat);
+});
+/* in neighbor mode drop nodes orphaned by the filters (except focus) */
+if (graphState.mode === "neighbor") {
+var touched = {}; touched[graphState.focus] = true;
+edges.forEach(function (r) { touched[r.from] = true; touched[r.to] = true; });
+Object.keys(keep).forEach(function (n) { if (!touched[n]) delete keep[n]; });
+edges = edges.filter(function (r) { return keep[r.from] && keep[r.to]; });
+}
+var names = Object.keys(keep).sort(graphImportance);
+var nodes = names.map(function (name, i) {
+return {
+name: name, rank: i, dist: dist[name] || 0,
+filed: !!noteByName[name], type: graphState.nodeType[name],
+degree: graphState.degree[name] || 0, x: 0, y: 0
+};
+});
+var byName = {};
+nodes.forEach(function (n) { byName[n.name] = n; });
+return { nodes: nodes, edges: edges, byName: byName };
+}
+
+/* Deterministic layout: radial seed by BFS depth (neighbor) or
+   filed-ring + outer ring (full), then force relaxation with
+   grid-bucketed repulsion so cost stays near-linear in node count. */
+function graphLayout(sub) {
+var nodes = sub.nodes, byName = sub.byName;
+var spread = Math.max(340, 46 * Math.sqrt(nodes.length));
+if (graphState.mode === "neighbor") {
+var layers = {};
+nodes.forEach(function (n) { (layers[n.dist] = layers[n.dist] || []).push(n); });
+Object.keys(layers).forEach(function (d) {
+var layer = layers[d];
+layer.forEach(function (n, i) {
+if (+d === 0) { n.x = 0; n.y = 0; return; }
+var a = -Math.PI / 2 + (Math.PI * 2 * i) / layer.length + (+d) * 0.35;
+var r = spread * 0.62 * (+d);
+n.x = r * Math.cos(a); n.y = r * 0.82 * Math.sin(a);
+});
+});
+} else {
+var filed = nodes.filter(function (n) { return n.filed; });
+var rest = nodes.filter(function (n) { return !n.filed; });
+filed.forEach(function (n, i) {
+var a = -Math.PI / 2 + (Math.PI * 2 * i) / Math.max(1, filed.length);
+n.x = spread * 0.66 * Math.cos(a); n.y = spread * 0.56 * Math.sin(a);
+});
+rest.forEach(function (n, i) {
+var a = -Math.PI / 2 + (Math.PI * 2 * i) / Math.max(1, rest.length);
+var rr = i % 2 ? 0.84 : 1;
+n.x = spread * rr * Math.cos(a); n.y = spread * 0.82 * rr * Math.sin(a);
+});
+}
+var pinned = {};
+if (graphState.mode === "neighbor" && byName[graphState.focus]) pinned[graphState.focus] = true;
+/* full graph: filed notes stay on their ring so the centre does
+   not collapse into an unreadable cluster as notes accumulate */
+if (graphState.mode === "full") {
+nodes.forEach(function (n) { if (n.filed) pinned[n.name] = true; });
+}
+var iters = nodes.length > 400 ? 90 : (nodes.length > 150 ? 150 : 240);
+var cell = 90;
+for (var iter = 0; iter < iters; iter++) {
+var fx = {}, fy = {}, grid = {};
+nodes.forEach(function (n) {
+fx[n.name] = 0; fy[n.name] = 0;
+var key = Math.floor(n.x / cell) + "," + Math.floor(n.y / cell);
+(grid[key] = grid[key] || []).push(n);
+});
+nodes.forEach(function (n) {
+var gx = Math.floor(n.x / cell), gy = Math.floor(n.y / cell);
+for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) {
+var bucket = grid[(gx + ox) + "," + (gy + oy)];
+if (!bucket) continue;
+for (var i = 0; i < bucket.length; i++) {
+var m = bucket[i];
+if (m === n) continue;
+var dx = n.x - m.x, dy = n.y - m.y;
+var d2 = dx * dx + dy * dy + 60;
+if (d2 > cell * cell * 2.6) continue;
+var d = Math.sqrt(d2), f = 52000 / d2;
+fx[n.name] += (dx / d) * f; fy[n.name] += (dy / d) * f;
+}
+}
+});
+sub.edges.forEach(function (r) {
+var a = byName[r.from], b = byName[r.to];
+if (!a || !b) return;
+var dx = b.x - a.x, dy = b.y - a.y;
+var d = Math.sqrt(dx * dx + dy * dy) || 1;
+var restLen = (a.filed && b.filed) ? 190 : 120;
+var f = (d - restLen) * 0.045;
+fx[a.name] += (dx / d) * f; fy[a.name] += (dy / d) * f;
+fx[b.name] -= (dx / d) * f; fy[b.name] -= (dy / d) * f;
+});
+var stepCap = 16 * (1 - iter / (iters * 1.6));
+nodes.forEach(function (n) {
+if (pinned[n.name]) return;
+fx[n.name] += -n.x * 0.0016; fy[n.name] += -n.y * 0.0016;
+n.x += Math.max(-stepCap, Math.min(stepCap, fx[n.name]));
+n.y += Math.max(-stepCap, Math.min(stepCap, fy[n.name]));
+});
+}
+}
+
+function graphCanvasSize() {
+var canvas = document.getElementById("graphCanvas");
+var rect = canvas.getBoundingClientRect();
+return { w: Math.max(280, rect.width), h: Math.max(280, rect.height) };
+}
+
+function graphFit() {
+var size = graphCanvasSize(), nodes = graphState.nodes;
+if (!nodes.length) return;
+var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+nodes.forEach(function (n) {
+minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+});
+var pad = 56;
+var s = Math.min((size.w - pad * 2) / Math.max(60, maxX - minX),
+(size.h - pad * 2) / Math.max(60, maxY - minY));
+graphState.scale = graphState.fitScale = Math.max(0.05, Math.min(2.2, s));
+graphState.tx = size.w / 2 - ((minX + maxX) / 2) * graphState.scale;
+graphState.ty = size.h / 2 - ((minY + maxY) / 2) * graphState.scale;
+}
+
+function graphColors() {
+var cs = getComputedStyle(document.documentElement);
+function v(name, fallback) { return (cs.getPropertyValue(name) || fallback).trim() || fallback; }
+return {
+card: v("--card", "#fdfaf3"), ink: v("--ink", "#26221b"),
+faint: v("--ink-faint", "#8a8171"), line: v("--line", "#ddd2bd"),
+cinnabar: v("--cinnabar", "#a63d2a"), indigo: v("--indigo", "#3d5a73"),
+gold: v("--gold", "#96762f")
+};
+}
+
+/* How many labels the current zoom earns (importance-ranked).
+   Zoomed out: top third (at least all filed). Zooming in widens
+   the slice until every label shows. */
+function graphLabelBudget() {
+var n = graphState.nodes.length;
+var filedCount = graphState.nodes.filter(function (x) { return x.filed; }).length;
+var ratio = graphState.scale / (graphState.fitScale || 1);
+var frac;
+if (ratio < 0.7) frac = 1 / 6;
+else if (ratio < 1.35) frac = 1 / 3;
+else if (ratio < 2.1) frac = 2 / 3;
+else if (ratio < 3.2) frac = 0.9;
+else frac = 1;
+return Math.min(n, Math.max(Math.ceil(n * frac), Math.min(filedCount, n), 1));
+}
+
+function graphNodeRadius(node) {
+var base = node.filed ? 15 : 8;
+return base + Math.min(9, Math.sqrt(node.degree) * 1.7);
+}
+
+function graphDraw() {
+graphState.raf = 0;
+var canvas = document.getElementById("graphCanvas");
+if (!canvas || document.getElementById("view-graph").classList.contains("hidden")) return;
+var size = graphCanvasSize();
+var dpr = Math.min(2, window.devicePixelRatio || 1);
+if (canvas.width !== Math.round(size.w * dpr) || canvas.height !== Math.round(size.h * dpr)) {
+canvas.width = Math.round(size.w * dpr);
+canvas.height = Math.round(size.h * dpr);
+}
+var ctx = canvas.getContext("2d");
+var c = graphColors();
+var scale = graphState.scale, tx = graphState.tx, ty = graphState.ty;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.fillStyle = c.card;
+ctx.fillRect(0, 0, size.w, size.h);
+function sx(n) { return n.x * scale + tx; }
+function sy(n) { return n.y * scale + ty; }
+function onScreen(x, y, m) { return x > -m && x < size.w + m && y > -m && y < size.h + m; }
+var active = graphState.hover || graphState.selected;
+/* edges (culled) */
+ctx.lineWidth = 1;
+graphState.edges.forEach(function (r) {
+var a = graphState.nodeByName[r.from], b = graphState.nodeByName[r.to];
+if (!a || !b) return;
+var ax = sx(a), ay = sy(a), bx = sx(b), by = sy(b);
+if (!onScreen(ax, ay, 80) && !onScreen(bx, by, 80)) return;
+var hot = active && (r.from === active || r.to === active);
+ctx.strokeStyle = hot ? c.cinnabar : c.line;
+ctx.globalAlpha = active && !hot ? 0.35 : (hot ? 0.95 : 0.8);
+ctx.lineWidth = hot ? 1.8 : 1;
+ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+});
+ctx.globalAlpha = 1;
+/* nodes */
+var neighbors = {};
+if (active) {
+neighbors[active] = true;
+graphState.edges.forEach(function (r) {
+if (r.from === active) neighbors[r.to] = true;
+if (r.to === active) neighbors[r.from] = true;
+});
+}
+graphState.nodes.forEach(function (n) {
+var x = sx(n), y = sy(n);
+if (!onScreen(x, y, 60)) return;
+var r = graphNodeRadius(n) * Math.min(1.25, Math.max(0.62, scale * 1.6));
+n._sx = x; n._sy = y; n._sr = r;
+ctx.globalAlpha = active && !neighbors[n.name] ? 0.32 : 1;
+ctx.fillStyle = n.filed ? c.cinnabar : (n.type === "著作" ? c.indigo : c.gold);
+ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+if (graphState.mode === "neighbor" && n.name === graphState.focus) {
+ctx.strokeStyle = c.cinnabar; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2); ctx.stroke();
+}
+if (n.name === graphState.selected) {
+ctx.strokeStyle = c.ink; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.arc(x, y, r + 3, 0, Math.PI * 2); ctx.stroke();
+}
+if (n.filed && r >= 11) {
+ctx.fillStyle = "#fff";
+ctx.font = "700 " + Math.round(r * 0.95) + 'px "Noto Serif TC", serif';
+ctx.textAlign = "center"; ctx.textBaseline = "middle";
+ctx.fillText(n.name.charAt(0), x, y + 1);
+}
+});
+ctx.globalAlpha = 1;
+/* labels: importance budget + collision pass; forced labels last.
+   Each label tries below/above/right/left of its node and takes
+   the first spot clear of earlier (more important) labels and of
+   node circles; if none is clear, the label is skipped at this
+   zoom rather than drawn overlapping. */
+var budget = graphLabelBudget();
+var forced = {};
+[graphState.focus, graphState.selected, graphState.hover].forEach(function (n) {
+if (n && graphState.nodeByName[n]) forced[n] = true;
+});
+var placed = [];
+var obstacles = graphState.nodes.filter(function (n) { return n._sx !== undefined; });
+function labelCandidates(n) {
+var fs = n.filed ? 15 : 12.5;
+ctx.font = (n.filed ? "700 " : "400 ") + fs + 'px "Noto Serif TC", serif';
+var w = ctx.measureText(n.name).width + 6, h = fs + 5, gap = n._sr + 3;
+return [
+{ x: n._sx - w / 2, y: n._sy + gap, w: w, h: h, fs: fs },
+{ x: n._sx - w / 2, y: n._sy - gap - h, w: w, h: h, fs: fs },
+{ x: n._sx + gap, y: n._sy - h / 2, w: w, h: h, fs: fs },
+{ x: n._sx - gap - w, y: n._sy - h / 2, w: w, h: h, fs: fs }
+];
+}
+function rectHitsLabel(r) {
+for (var i = 0; i < placed.length; i++) {
+var p = placed[i];
+if (r.x < p.x + p.w && r.x + r.w > p.x && r.y < p.y + p.h && r.y + r.h > p.y) return true;
+}
+return false;
+}
+function rectHitsNode(r, self) {
+for (var i = 0; i < obstacles.length; i++) {
+var m = obstacles[i];
+if (m === self) continue;
+var cx = Math.max(r.x, Math.min(m._sx, r.x + r.w));
+var cy = Math.max(r.y, Math.min(m._sy, r.y + r.h));
+if (Math.hypot(m._sx - cx, m._sy - cy) < m._sr - 1) return true;
+}
+return false;
+}
+function pickLabelRect(n, strict) {
+var cands = labelCandidates(n);
+for (var i = 0; i < cands.length; i++) {
+if (!rectHitsLabel(cands[i]) && !rectHitsNode(cands[i], n)) return cands[i];
+}
+if (strict) return null;
+/* forced label: accept the first spot clear of other labels */
+for (var j = 0; j < cands.length; j++) {
+if (!rectHitsLabel(cands[j])) return cands[j];
+}
+return cands[0];
+}
+function drawLabel(n, rect) {
+ctx.font = (n.filed ? "700 " : "400 ") + rect.fs + 'px "Noto Serif TC", serif';
+ctx.textAlign = "center"; ctx.textBaseline = "top";
+ctx.lineWidth = 3.5; ctx.strokeStyle = c.card; ctx.lineJoin = "round";
+ctx.strokeText(n.name, rect.x + rect.w / 2, rect.y + 2);
+ctx.fillStyle = c.ink;
+ctx.fillText(n.name, rect.x + rect.w / 2, rect.y + 2);
+placed.push(rect);
+}
+var shown = 0;
+/* reserve forced-label space first so graded labels yield to it */
+var forcedRects = {};
+Object.keys(forced).forEach(function (name) {
+var n = graphState.nodeByName[name];
+if (n && n._sx !== undefined) {
+forcedRects[name] = pickLabelRect(n, false);
+placed.push(forcedRects[name]);
+}
+});
+graphState.nodes.forEach(function (n) {
+if (n._sx === undefined || !onScreen(n._sx, n._sy, 40)) return;
+if (forced[n.name]) return;
+if (n.rank >= budget) return;
+if (active && !neighbors[n.name] && n.rank >= Math.ceil(budget / 2)) return;
+var rect = pickLabelRect(n, true);
+if (!rect) return;
+drawLabel(n, rect); shown++;
+});
+Object.keys(forcedRects).forEach(function (name) {
+drawLabel(graphState.nodeByName[name], forcedRects[name]); shown++;
+});
+graphState.nodes.forEach(function (n) { delete n._sx; delete n._sy; delete n._sr; });
+document.getElementById("graphStatus").textContent =
+(graphState.mode === "neighbor"
+? "以「" + graphState.focus + "」為中心・" + (graphState.depth === 1 ? "一層" : "兩層")
+: "全圖") +
+"・" + graphState.nodes.length + " 個節點・" + graphState.edges.length +
+" 條關係・顯示 " + shown + " 個標籤";
+}
+
+function graphRequestDraw() {
+if (!graphState.raf) graphState.raf = requestAnimationFrame(graphDraw);
+}
+
+function graphUpdateInfo() {
+var box = document.getElementById("graphInfo");
+var name = graphState.selected || graphState.focus;
+var note = noteByName[name];
+var rels = RELATIONS.filter(function (r) { return r.from === name || r.to === name; });
+var kinds = {};
+rels.forEach(function (r) { kinds[graphKindCategory(r.kind)] = true; });
+var kindNames = { work: "著作與編著", teacher: "師生・同門", family: "親屬", social: "交遊・同僚", politics: "君臣・政壇", other: "其他" };
+var kindText = Object.keys(kinds).map(function (k) { return kindNames[k]; }).join("、");
+var html = '<span class="gi-name">' + esc(name) + "</span>" +
+'<span class="tag ' + (graphState.nodeType[name] === "著作" ? "work" : "person") + '">' +
+graphState.nodeType[name] + (note ? "・已建檔" : "") + "</span>" +
+'<span class="gi-meta">連結 ' + (graphState.degree[name] || 0) + " 條關係" +
+(kindText ? "（" + kindText + "）" : "") + "</span>" +
+'<span class="gi-actions">';
+if (name !== graphState.focus || graphState.mode !== "neighbor") {
+html += '<button type="button" class="btn" id="giCenter">以此為中心</button>';
+}
+if (note) html += '<a class="btn" href="#/note/' + note.id + '">開啟筆記</a>';
+html += "</span>";
+box.innerHTML = html;
+var btn = document.getElementById("giCenter");
+if (btn) btn.addEventListener("click", function () { graphSetFocus(name); });
+}
+
+function graphSyncControls() {
+document.getElementById("graphModeNeighbor").setAttribute("aria-pressed", graphState.mode === "neighbor" ? "true" : "false");
+document.getElementById("graphModeFull").setAttribute("aria-pressed", graphState.mode === "full" ? "true" : "false");
+document.getElementById("graphDepth1").setAttribute("aria-pressed", graphState.depth === 1 ? "true" : "false");
+document.getElementById("graphDepth2").setAttribute("aria-pressed", graphState.depth === 2 ? "true" : "false");
+var neighbor = graphState.mode === "neighbor";
+document.getElementById("graphDepth1").disabled = !neighbor;
+document.getElementById("graphDepth2").disabled = !neighbor;
+pickerSyncInput();
+}
+
+function graphRebuild(fit) {
+var key = [graphState.mode, graphState.focus, graphState.depth,
+graphState.type, graphState.kindCat, NOTES.length, RELATIONS.length].join("|");
+if (key !== graphState.layoutKey) {
+graphState.layoutKey = key;
+var sub = graphBuildSubgraph();
+graphLayout(sub);
+graphState.nodes = sub.nodes;
+graphState.edges = sub.edges;
+graphState.nodeByName = sub.byName;
+if (graphState.selected && !sub.byName[graphState.selected]) graphState.selected = null;
+fit = true;
+}
+if (fit) graphFit();
+graphSyncControls();
+graphUpdateInfo();
+graphRequestDraw();
+}
+
+function graphSetFocus(name) {
+graphState.focus = name;
+graphState.mode = "neighbor";
+graphState.selected = name;
+graphRebuild(true);
+}
+
+function graphZoomAt(cx, cy, factor) {
+var next = Math.max(graphState.fitScale * 0.35,
+Math.min(graphState.fitScale * 9, graphState.scale * factor));
+var k = next / graphState.scale;
+graphState.tx = cx - (cx - graphState.tx) * k;
+graphState.ty = cy - (cy - graphState.ty) * k;
+graphState.scale = next;
+graphRequestDraw();
+}
+
+function graphPick(mx, my) {
+var best = null, bestD = 1e9;
+graphState.nodes.forEach(function (n) {
+var x = n.x * graphState.scale + graphState.tx;
+var y = n.y * graphState.scale + graphState.ty;
+var r = graphNodeRadius(n) * Math.min(1.25, Math.max(0.62, graphState.scale * 1.6));
+var d = Math.hypot(mx - x, my - y);
+if (d <= Math.max(r + 6, 16) && d < bestD) { best = n; bestD = d; }
+});
+return best;
+}
+
+var graphEventsBound = false;
+function graphBindEvents() {
+if (graphEventsBound) return;
+graphEventsBound = true;
+var canvas = document.getElementById("graphCanvas");
+document.getElementById("graphModeNeighbor").addEventListener("click", function () {
+graphState.mode = "neighbor"; graphRebuild(true);
+});
+document.getElementById("graphModeFull").addEventListener("click", function () {
+graphState.mode = "full"; graphRebuild(true);
+});
+document.getElementById("graphDepth1").addEventListener("click", function () {
+graphState.depth = 1; graphRebuild(true);
+});
+document.getElementById("graphDepth2").addEventListener("click", function () {
+graphState.depth = 2; graphRebuild(true);
+});
+var pickerInput = document.getElementById("graphFocusSearch");
+var pickerPanel = document.getElementById("graphFocusPanel");
+pickerInput.addEventListener("focus", function () {
+if (!pickerState.open) pickerOpen();
+});
+pickerInput.addEventListener("click", function () {
+if (!pickerState.open) pickerOpen();
+});
+pickerInput.addEventListener("input", function () {
+pickerState.query = pickerInput.value;
+pickerState.highlight = 0;
+pickerState.open = true;
+pickerRender();
+pickerPanel.scrollTop = 0;
+});
+pickerInput.addEventListener("keydown", function (e) {
+if (e.key === "Escape") {
+pickerClose();
+pickerInput.blur();
+return;
+}
+if (!pickerState.open && (e.key === "ArrowDown" || e.key === "Enter")) {
+e.preventDefault();
+pickerOpen();
+return;
+}
+if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+e.preventDefault();
+pickerSetHighlight(pickerState.highlight + (e.key === "ArrowDown" ? 1 : -1), true);
+} else if (e.key === "Enter") {
+e.preventDefault();
+var name = pickerState.flat[pickerState.highlight];
+if (name) pickerChoose(name);
+}
+});
+document.getElementById("centerPicker").addEventListener("focusout", function (e) {
+if (!e.currentTarget.contains(e.relatedTarget)) pickerClose();
+});
+document.getElementById("graphFocusClear").addEventListener("click", function () {
+pickerState.query = "";
+pickerState.highlight = 0;
+pickerInput.value = "";
+pickerRender();
+pickerPanel.scrollTop = 0;
+pickerInput.focus();
+});
+pickerPanel.addEventListener("mousedown", function (e) {
+/* keep focus (and the open panel) on the input; click still fires */
+if (e.target.closest(".picker-option")) e.preventDefault();
+});
+pickerPanel.addEventListener("mouseover", function (e) {
+var el = e.target.closest(".picker-option");
+if (el) pickerSetHighlight(+el.getAttribute("data-picker-index"), false);
+});
+pickerPanel.addEventListener("click", function (e) {
+var el = e.target.closest(".picker-option");
+if (el) pickerChoose(el.getAttribute("data-picker-name"));
+});
+document.getElementById("graphType").addEventListener("change", function (e) {
+graphState.type = e.target.value; graphRebuild(true);
+});
+document.getElementById("graphKind").addEventListener("change", function (e) {
+graphState.kindCat = e.target.value; graphRebuild(true);
+});
+document.getElementById("graphZoomIn").addEventListener("click", function () {
+var s = graphCanvasSize(); graphZoomAt(s.w / 2, s.h / 2, 1.35);
+});
+document.getElementById("graphZoomOut").addEventListener("click", function () {
+var s = graphCanvasSize(); graphZoomAt(s.w / 2, s.h / 2, 1 / 1.35);
+});
+document.getElementById("graphFit").addEventListener("click", function () {
+graphFit(); graphRequestDraw();
+});
+canvas.addEventListener("wheel", function (e) {
+e.preventDefault();
+var rect = canvas.getBoundingClientRect();
+graphZoomAt(e.clientX - rect.left, e.clientY - rect.top,
+Math.exp(-e.deltaY * 0.0016));
+}, { passive: false });
+
+var pointers = {}, dragMoved = 0, lastPinch = 0;
+canvas.addEventListener("pointerdown", function (e) {
+canvas.setPointerCapture(e.pointerId);
+pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+dragMoved = 0; lastPinch = 0;
+});
+canvas.addEventListener("pointermove", function (e) {
+var rect = canvas.getBoundingClientRect();
+var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+if (!pointers[e.pointerId]) {
+if (e.pointerType === "mouse") {
+var hit = graphPick(mx, my);
+var name = hit ? hit.name : null;
+if (name !== graphState.hover) {
+graphState.hover = name;
+canvas.style.cursor = name ? "pointer" : "grab";
+graphRequestDraw();
+}
+}
+return;
+}
+var prev = pointers[e.pointerId];
+var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+var ids = Object.keys(pointers);
+if (ids.length === 2) {
+var p1 = pointers[ids[0]], p2 = pointers[ids[1]];
+var dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+if (lastPinch > 0 && dist > 0) {
+graphZoomAt((p1.x + p2.x) / 2 - rect.left, (p1.y + p2.y) / 2 - rect.top, dist / lastPinch);
+}
+lastPinch = dist;
+dragMoved += Math.abs(dx) + Math.abs(dy);
+} else if (ids.length === 1) {
+graphState.tx += dx; graphState.ty += dy;
+dragMoved += Math.abs(dx) + Math.abs(dy);
+graphRequestDraw();
+}
+});
+function endPointer(e) {
+var wasDrag = dragMoved > 6;
+delete pointers[e.pointerId];
+lastPinch = 0;
+if (wasDrag || Object.keys(pointers).length) return;
+var rect = canvas.getBoundingClientRect();
+var hit = graphPick(e.clientX - rect.left, e.clientY - rect.top);
+graphState.selected = hit ? hit.name : null;
+graphUpdateInfo();
+graphRequestDraw();
+}
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", function (e) {
+delete pointers[e.pointerId]; lastPinch = 0;
+});
+canvas.addEventListener("pointerleave", function () {
+if (graphState.hover) { graphState.hover = null; graphRequestDraw(); }
+});
+canvas.addEventListener("dblclick", function (e) {
+var rect = canvas.getBoundingClientRect();
+var hit = graphPick(e.clientX - rect.left, e.clientY - rect.top);
+if (hit && noteByName[hit.name]) location.hash = "#/note/" + noteByName[hit.name].id;
+else if (hit) graphSetFocus(hit.name);
+});
+canvas.addEventListener("keydown", function (e) {
+var s = graphCanvasSize(), step = 48, used = true;
+if (e.key === "ArrowLeft") graphState.tx += step;
+else if (e.key === "ArrowRight") graphState.tx -= step;
+else if (e.key === "ArrowUp") graphState.ty += step;
+else if (e.key === "ArrowDown") graphState.ty -= step;
+else if (e.key === "+" || e.key === "=") graphZoomAt(s.w / 2, s.h / 2, 1.3);
+else if (e.key === "-") graphZoomAt(s.w / 2, s.h / 2, 1 / 1.3);
+else if (e.key === "0") graphFit();
+else if (e.key === "Enter" && graphState.selected && noteByName[graphState.selected]) {
+location.hash = "#/note/" + noteByName[graphState.selected].id;
+} else used = false;
+if (used) { e.preventDefault(); graphRequestDraw(); }
+});
+if (window.ResizeObserver) {
+var first = true;
+new ResizeObserver(function () {
+if (document.getElementById("view-graph").classList.contains("hidden")) return;
+if (first) { first = false; graphFit(); }
+graphRequestDraw();
+}).observe(canvas);
+}
+if (window.matchMedia) {
+var mq = window.matchMedia("(prefers-color-scheme: dark)");
+if (mq.addEventListener) mq.addEventListener("change", graphRequestDraw);
+}
+}
+
+function renderGraph() {
+graphInitData();
+graphBindEvents();
+graphRebuild(false);
+/* route() calls this before unhiding the section, so the canvas
+   has no size yet; refit once it is actually laid out. */
+requestAnimationFrame(function () {
+graphFit();
+graphRequestDraw();
+if (document.fonts && document.fonts.ready) {
+document.fonts.ready.then(graphRequestDraw);
+}
+});
+}
+
+/* ---------- routing ---------- */
+var views = ["list", "entry", "relations", "graph"];
+function show(view) {
+views.forEach(function (v) {
+document.getElementById("view-" + v).classList.toggle("hidden", v!== view);
+});
+var tabView = view === "entry"? "list": view;
+document.querySelectorAll("nav.tabs button").forEach(function (b) {
+if (b.getAttribute("data-view") === tabView) b.setAttribute("aria-current", "page");
+else b.removeAttribute("aria-current");
+});
+window.scrollTo(0, 0);
+}
+function route() {
+var h = location.hash || "#/";
+var m = h.match(/^#\/note\/(.+)$/);
+if (m) {
+renderEntry(decodeURIComponent(m[1]));
+show("entry");
+} else if (h === "#/relations") {
+renderRelations();
+show("relations");
+} else if (h === "#/graph") {
+renderGraph();
+show("graph");
+} else {
+renderList();
+show("list");
+}
+}
+document.querySelectorAll("nav.tabs button").forEach(function (b) {
+b.addEventListener("click", function () {
+var v = b.getAttribute("data-view");
+location.hash = v === "list"? "#/": "#/" + v;
+});
+});
+window.addEventListener("hashchange", route);
+
+document.getElementById("updatedAt").textContent = UPDATED;
+document.getElementById("metaCounts").textContent =
+"人物 " + NOTES.filter(function (n) { return n.type === "人物";}).length + " 則・著作 " +
+NOTES.filter(function (n) { return n.type === "著作";}).length + " 則・關係 " + RELATIONS.length + " 條";
+route();
+</script>
+</body>
+</html>
