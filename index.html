@@ -4729,7 +4729,11 @@ function pickerGroups() {
 var kinds = ["人物", "著作", "未建檔"];
 var needle = pickerNormalize(pickerState.query);
 if (!needle) {
-var hubs = NOTES.map(function (n) { return n.name; })
+/* with an era filter on, the hub list shows that era's hubs only,
+   so the picker never offers a centre the filter would exclude */
+var hubs = NOTES.filter(function (n) {
+return graphState.era === "all" || n.era === graphState.era;
+}).map(function (n) { return n.name; })
 .sort(pickerImportance).slice(0, 15);
 return kinds.map(function (kind) {
 var inKind = hubs.filter(function (name) { return pickerKind(name) === kind; });
@@ -4743,6 +4747,12 @@ if (names.some(function (n) { return n.indexOf(needle) === 0; })) return 1;
 return 2;
 }
 var matches = pickerAllNames().filter(function (name) {
+/* era filter on: only filed notes of that era can be centres
+   (unbuilt names carry no era and drop out, as in the graph) */
+if (graphState.era !== "all") {
+var en = noteByName[name];
+if (!en || en.era !== graphState.era) return false;
+}
 return [name].concat(pickerAliases(name)).some(function (n) {
 return pickerNormalize(n).indexOf(needle) !== -1;
 });
@@ -5289,6 +5299,17 @@ graphRequestDraw();
 }
 
 function graphSetFocus(name) {
+/* an explicit centre choice wins over the era filter: a centre
+   outside the filtered era clears the filter instead of lingering
+   as a foreign anchor in an otherwise era-only graph */
+if (graphState.era !== "all") {
+var note = noteByName[name];
+if (!note || note.era !== graphState.era) {
+graphState.era = "all";
+var eraSel = document.getElementById("graphEra");
+if (eraSel) eraSel.value = "all";
+}
+}
 graphState.focus = name;
 graphState.mode = "neighbor";
 graphState.selected = name;
@@ -5399,7 +5420,22 @@ document.getElementById("graphKind").addEventListener("change", function (e) {
 graphState.kindCat = e.target.value; graphRebuild(true);
 });
 document.getElementById("graphEra").addEventListener("change", function (e) {
-graphState.era = e.target.value; graphRebuild(true);
+graphState.era = e.target.value;
+/* switching era must not leave a foreign-era centre in place: if the
+   current focus is not a filed note of the chosen era, move the
+   centre to that era's most-connected note */
+if (graphState.era !== "all") {
+var cur = noteByName[graphState.focus];
+if (!cur || cur.era !== graphState.era) {
+var cands = NOTES.filter(function (n) { return n.era === graphState.era; })
+.map(function (n) { return n.name; }).sort(pickerImportance);
+if (cands.length) {
+graphState.focus = cands[0];
+graphState.selected = graphState.focus;
+}
+}
+}
+graphRebuild(true);
 });
 document.getElementById("graphZoomIn").addEventListener("click", function () {
 var s = graphCanvasSize(); graphZoomAt(s.w / 2, s.h / 2, 1.35);
