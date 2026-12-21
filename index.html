@@ -5212,9 +5212,9 @@ return '<span class="rel-name">' + esc(name) + "</span>";
 }
 function relItemHtml(r, perspective) {
 var other = perspective === "out"? r.to: r.from;
-var dirLabel = perspective === "out"? "連向": "來自";
+var dirLabel = perspective === "out"? "": "來自";
 return '<div class="rel-item"><div class="rel-head"><span class="rel-kind">' + esc(r.kind) + "</span>" +
-'<span style="font-size:.8rem;color:var(--ink-faint)">' + dirLabel + "</span>" + nameHtml(other) +
+(dirLabel? '<span style="font-size:.8rem;color:var(--ink-faint)">' + dirLabel + "</span>": "") + nameHtml(other) +
 "</div>" + (r.desc? "<p>" + esc(r.desc) + "</p>": "") + "</div>";
 }
 
@@ -5280,7 +5280,7 @@ box.innerHTML =
 '<div class="relbox"><h3>關係</h3>' +
 (out.length? out.map(function (r) { return relItemHtml(r, "out");}).join(""): '<div class="rel-none">沒有連出的關係。</div>') +
 "<h3>被提及</h3>" +
-(inc.length? inc.map(function (r) { return relItemHtml(r, "in");}).join(""): '<div class="rel-none">尚無其他筆記連向此條目。</div>') +
+(inc.length? inc.map(function (r) { return relItemHtml(r, "in");}).join(""): '<div class="rel-none">尚無其他筆記提及此條目。</div>') +
 "</div>" +
 '<div class="sources"><h3>參考來源</h3><ul>' + sources + "</ul></div>" +
 '<div class="entry-actions"><button type="button" class="btn" id="dlBtn">' +
